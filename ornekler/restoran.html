@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Osteria Lume · Örnek İtalyan restoranı sitesi tasarımı</title>
+<meta name="description" content="Kurgusal örnek: İtalyan restoranları için web sitesi tasarımı; 3B açılan menü kitabı, odun fırını, el açması makarna ve masa rezervasyonu. Tasarım: Mehmet Açıkgöz.">
+<!-- Örnek tasarım: kurgusal işletme. Arama sonuçlarında gerçek restoran gibi görünmesin. -->
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#120f0d">
+<link rel="icon" type="image/svg+xml" href="img/restoran/logo.svg">
+<link rel="preload" as="image" href="img/restoran/giris.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Palet fotoğraflardan: gece siyahı, krema, domates, fesleğen, safran */
+:root { --nero: #120f0d; --nero2: #1c1714; --nero3: #2a221d; --crema: #f2e9dc; --kagit: #f7f0e4; --pomodoro: #d8412f; --basilico: #5c7a3e; --oro: #e3a33b; --ink: #221a15; --ink2: #6f625a; --hair: rgba(242, 233, 220, .14);
+  --serif: Fraunces, Georgia, serif; --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; --w: min(1240px, calc(100vw - 48px)); --ease: cubic-bezier(.2, .8, .2, 1); }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--nero); color: var(--crema); font: 400 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1; margin: 0; letter-spacing: -.02em; font-variation-settings: "SOFT" 100; }
+em { font-style: italic; }
+.wrap { width: var(--w); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 90; background: var(--oro); color: var(--nero); padding: 10px 14px; } .skip:focus { top: 12px; }
+.etiket { font: 500 12px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--oro); margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
+.etiket::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--pomodoro); color: #fff; border: 0; border-radius: 999px; padding: 15px 26px; font: 500 14px var(--sans); letter-spacing: .06em; text-decoration: none; cursor: pointer; transition: background .25s, transform .25s var(--ease); }
+.btn:hover { background: #e8573f; transform: translateY(-2px); }
+.btn-hat { background: transparent; box-shadow: inset 0 0 0 1px rgba(242, 233, 220, .4); }
+.btn-hat:hover { background: var(--crema); color: var(--nero); }
+
+/* örnek şeridi */
+.ornek { position: relative; z-index: 60; background: #000; color: #bdb2a6; font-size: 13px; }
+.ornek .wrap { display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 38px; padding: 6px 0; line-height: 1.4; }
+.ornek b { color: #fff; font-weight: 600; }
+.ornek a { color: #fff; text-decoration: none; white-space: nowrap; } .ornek a:hover { text-decoration: underline; }
+
+/* üst menü */
+.ust { position: sticky; top: 0; z-index: 50; transition: background .35s, box-shadow .35s; }
+.ust.kay { background: rgba(18, 15, 13, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--hair); }
+.ust .wrap { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 24px; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo svg { width: 40px; height: 40px; }
+.logo b { font: 400 22px var(--serif); letter-spacing: .02em; } .logo b i { color: var(--oro); }
+.ust nav { display: flex; gap: 34px; font-size: 14px; }
+.ust nav a { text-decoration: none; color: #cfc4b8; position: relative; } .ust nav a:hover { color: #fff; }
+.ust nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--oro); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.ust nav a:hover::after { transform: none; }
+.ust .btn { padding: 12px 22px; }
+
+/* giriş */
+.giris { position: relative; padding: 40px 0 90px; overflow: hidden; }
+.giris .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 60px; align-items: center; min-height: calc(100svh - 160px); }
+.giris h1 { font-size: clamp(56px, 8.4vw, 136px); line-height: .9; letter-spacing: -.035em; }
+.giris h1 em { color: var(--oro); font-weight: 300; }
+.giris h1 span { display: block; }
+.giris .lead { max-width: 470px; color: #cbbfb2; font-size: 18px; margin: 30px 0 38px; }
+.giris .eylem { display: flex; gap: 14px; flex-wrap: wrap; }
+.kemer { position: relative; justify-self: end; width: min(440px, 100%); }
+.kemer .cer { border-radius: 999px 999px 24px 24px; overflow: hidden; aspect-ratio: 2 / 3; background: #000; box-shadow: 0 50px 100px -40px rgba(0, 0, 0, .9); }
+.kemer .cer img { width: 100%; height: 100%; object-fit: cover; }
+.rozet { position: absolute; left: -54px; bottom: 60px; width: 132px; height: 132px; border-radius: 50%; background: var(--pomodoro); color: #fff; display: grid; place-items: center; text-align: center; font: 400 15px/1.15 var(--serif); box-shadow: 0 20px 40px -14px rgba(216, 65, 47, .7); }
+.rozet svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: don 22s linear infinite; }
+.rozet text { font: 500 10.5px var(--sans); letter-spacing: .32em; fill: #fff; text-transform: uppercase; }
+.rozet b { font-size: 30px; font-weight: 400; display: block; }
+@keyframes don { to { transform: rotate(360deg); } }
+.isik { position: absolute; width: 720px; height: 720px; right: -10%; top: -10%; background: radial-gradient(closest-side, rgba(227, 163, 59, .16), transparent); pointer-events: none; }
+
+/* kayan şerit */
+.serit { border-block: 1px solid var(--hair); overflow: hidden; padding: 20px 0; }
+.serit div { display: flex; gap: 48px; width: max-content; animation: kay 38s linear infinite; font: 300 italic 34px var(--serif); color: #d9cec1; white-space: nowrap; }
+.serit span { display: inline-flex; align-items: center; gap: 48px; }
+.serit span::after { content: "✦"; font: 14px var(--sans); color: var(--pomodoro); font-style: normal; }
+@keyframes kay { to { transform: translateX(-50%); } }
+
+section { padding: 140px 0; }
+.bas { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 56px; }
+.bas h2, h2.b { font-size: clamp(44px, 5.6vw, 88px); max-width: 760px; }
+.bas h2 em, h2.b em { color: var(--oro); font-weight: 300; }
+.bas p { color: #b9ad9f; max-width: 380px; margin: 0; }
+
+/* ===== 3B MENÜ KİTABI ===== */
+.menu { position: relative; background: radial-gradient(ellipse 60% 50% at 50% 56%, #3a2c21 0%, var(--nero) 70%); overflow: hidden; }
+.menu .bas { margin-bottom: 30px; }
+.sekme { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 36px; }
+.sekme button { border: 1px solid var(--hair); background: rgba(242, 233, 220, .04); color: #d3c8bb; border-radius: 999px; padding: 9px 18px; font: 500 13px var(--sans); letter-spacing: .04em; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.sekme button:hover { border-color: rgba(242, 233, 220, .4); color: #fff; }
+.sekme button[aria-current="true"] { background: var(--crema); color: var(--nero); border-color: var(--crema); }
+
+.sahne { --pw: min(430px, 40vw, calc((100svh - 300px) / 1.42)); --ph: calc(var(--pw) * 1.42); position: relative; height: calc(var(--ph) + 90px); perspective: 2600px; perspective-origin: 50% 30%; display: grid; place-items: center; cursor: pointer; outline: none; touch-action: pan-y; }
+.sahne:focus-visible .kitap { outline: 2px solid var(--oro); outline-offset: 14px; }
+.golge { position: absolute; left: 50%; top: calc(50% + var(--ph) / 2 - 10px); width: calc(var(--pw) * 2.1); height: 60px; translate: -50% 0; background: radial-gradient(closest-side, rgba(0, 0, 0, .7), transparent); filter: blur(10px); transition: width 1s var(--ease), translate 1s var(--ease); pointer-events: none; }
+.kitap { --kx: -.5; --rx: 14deg; --ry: 0deg; position: absolute; left: 50%; top: 50%; margin: calc(var(--ph) / -2) 0 0 calc(var(--pw) * -1); width: calc(var(--pw) * 2); height: var(--ph); transform-style: preserve-3d; transform: translateX(calc(var(--kx) * var(--pw))) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 1s var(--ease); }
+.kitap.acik { --rx: 6deg; }
+.kitap.kayar { transition: transform .15s linear; }
+/* sürükleme: tutulan yaprak ve kitap parmağı gecikmesiz izler */
+.sahne { cursor: grab; -webkit-user-select: none; user-select: none; }
+.sahne.tutuyor { cursor: grabbing; }
+.sahne img { -webkit-user-drag: none; }
+.kitap.surukleniyor { transition: none; }
+.yaprak.el { transition: none !important; }
+.yaprak.el .yuz::after { animation: none; opacity: calc(var(--isik, 0) * .9); }
+/* kapalıyken sağdaki sayfa yığını, açılınca soldaki */
+.yigin { position: absolute; top: 0; width: var(--pw); height: 100%; transform: translateZ(-3px); border-radius: 3px 10px 10px 3px; background: var(--kagit); box-shadow: 3px 3px 0 #e3d8c7, 6px 6px 0 #d4c7b3, 9px 9px 0 #c3b59f, 0 40px 70px -30px rgba(0, 0, 0, .8); }
+.yigin.sag { left: var(--pw); }
+.yigin.sol { left: 0; border-radius: 10px 3px 3px 10px; box-shadow: -3px 3px 0 #e3d8c7, -6px 6px 0 #d4c7b3, -9px 9px 0 #c3b59f, 0 40px 70px -30px rgba(0, 0, 0, .8); opacity: 0; transition: opacity .3s .5s; }
+.kitap.acik .yigin.sol { opacity: 1; }
+.kitap.son .yigin.sag { opacity: 0; transition: opacity .3s; }
+.yaprak { position: absolute; left: var(--pw); top: 0; width: var(--pw); height: 100%; transform-origin: left center; transform-style: preserve-3d; transition: transform 1.15s cubic-bezier(.55, .05, .2, 1), rotate .6s var(--ease); }
+.yuz { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border-radius: 3px 10px 10px 3px; background: var(--kagit); color: var(--ink); }
+.yuz.arka { transform: rotateY(180deg); border-radius: 10px 3px 3px 10px; }
+/* cilt kıvrımı gölgesi */
+.yuz.on::before, .yuz.arka::before { content: ""; position: absolute; top: 0; bottom: 0; width: 14%; z-index: 3; pointer-events: none; }
+.yuz.on::before { left: 0; background: linear-gradient(90deg, rgba(60, 40, 25, .28), rgba(60, 40, 25, 0)); }
+.yuz.arka::before { right: 0; background: linear-gradient(270deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, 0)); }
+/* dönerken ışık */
+.yuz::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, .35), rgba(255, 255, 255, .18) 60%, rgba(0, 0, 0, 0)); opacity: 0; }
+.yaprak.donuyor .yuz::after { animation: isil 1.15s ease-in-out; }
+@keyframes isil { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+/* kapak */
+.kapak { background: radial-gradient(ellipse at 30% 20%, #8e2a1f, #5a1712 60%, #3d0f0c); color: var(--oro); display: grid; place-items: center; text-align: center; padding: 12%; border-radius: 4px 12px 12px 4px; }
+.kapak::before { background: linear-gradient(90deg, rgba(0, 0, 0, .45), rgba(255, 255, 255, .06) 30%, rgba(0, 0, 0, 0)) !important; width: 9% !important; }
+.kapak .cerceve { position: absolute; inset: 6%; border: 1px solid rgba(227, 163, 59, .45); border-radius: 4px; }
+.kapak .cerceve::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(227, 163, 59, .25); border-radius: 2px; }
+.kapak svg { width: 26%; margin: 0 auto 8%; }
+.kapak .ad { font: 400 calc(var(--pw) * .052) var(--sans); letter-spacing: .4em; margin-right: -.4em; }
+.kapak .baslik { font: 300 italic calc(var(--pw) * .25)/1 var(--serif); margin: 4% 0 6%; background: linear-gradient(170deg, #f6d48d, #c9892d 45%, #f1c773 60%, #a86b1f); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 1px 0 rgba(0, 0, 0, .15); }
+.kapak .alt { font: 500 calc(var(--pw) * .028) var(--sans); letter-spacing: .3em; text-transform: uppercase; color: rgba(227, 163, 59, .75); }
+.kapak .ipucu { position: absolute; bottom: 9%; left: 0; right: 0; font: 400 calc(var(--pw) * .03) var(--sans); letter-spacing: .14em; color: rgba(242, 233, 220, .7); animation: ipucu 2.4s ease-in-out infinite; }
+@keyframes ipucu { 50% { opacity: .35; } }
+.kitap:not(.acik):hover .yaprak.ilk:not(.cevrik) { rotate: y -10deg; }
+.kitap.goz:not(.acik) .yaprak.ilk:not(.cevrik) { animation: goz 1.8s var(--ease) .3s; }
+@keyframes goz { 40% { rotate: y -28deg; } }
+
+/* fotoğraflı sol sayfa */
+.foto { background: #000; color: #fff; }
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* menü fotoğraflarında derinlik: sayfa yere otururken fotoğraf içeride kayıp yakınlaşır, yazı ayrı katman gibi gecikmeli gelir;
+   fare ve sayfa kaydırması fotoğrafı ve yazıyı ters yönlere taşır */
+.kitap { --mx: 0; --my: 0; --sy: 0; }
+.foto img { scale: 1.16; translate: calc(var(--mx) * -18px + var(--fx, 0px)) calc(var(--my) * -14px + var(--sy) * 26px); transition: translate 1.6s var(--ease), scale 2s var(--ease); will-change: translate; }
+.yaprak:not(.cevrik) .foto img { --fx: 54px; scale: 1.32; }
+.foto .yazi { translate: calc(var(--mx) * 12px + var(--fy, 0px)) calc(var(--my) * 9px); transition: translate 1.2s var(--ease) .3s, opacity .9s var(--ease) .3s; }
+.yaprak:not(.cevrik) .foto .yazi { --fy: -36px; opacity: 0; }
+.kitap.kayar .foto img, .kitap.kayar .foto .yazi { transition-duration: .6s; transition-delay: 0s; }
+.yaprak.el .foto img { --fx: calc((1 - var(--p, 0)) * 54px); scale: calc(1.32 - var(--p, 0) * .16); transition: none; }
+.yaprak.el .foto .yazi { --fy: calc((1 - var(--p, 0)) * -36px); opacity: var(--p, 0); transition: none; }
+.foto::after { background: linear-gradient(180deg, rgba(0, 0, 0, .1) 40%, rgba(0, 0, 0, .75)); opacity: 1 !important; animation: none !important; }
+.foto .yazi { position: absolute; z-index: 5; left: 9%; right: 9%; bottom: 8%; }
+.foto .no { font: 500 calc(var(--pw) * .028) var(--sans); letter-spacing: .3em; color: var(--oro); }
+.foto h3 { font: 300 italic calc(var(--pw) * .13)/1 var(--serif); margin: 2% 0 3%; }
+.foto p { margin: 0; font-size: calc(var(--pw) * .033); color: rgba(255, 255, 255, .8); line-height: 1.45; }
+
+/* liste sayfası */
+.liste { padding: 9% 9% 7% 11%; display: flex; flex-direction: column; background: var(--kagit) radial-gradient(ellipse at 70% 0%, rgba(227, 163, 59, .1), transparent 60%); }
+.liste header { border-bottom: 1px solid rgba(34, 26, 21, .15); padding-bottom: 4%; margin-bottom: 4%; }
+.liste .ust-k { font: 500 calc(var(--pw) * .026) var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--pomodoro); }
+.liste h4 { font: 400 calc(var(--pw) * .085)/1.05 var(--serif); margin: 2% 0 0; }
+.liste h4 em { color: var(--ink2); font-weight: 300; font-size: .6em; }
+.liste .not { font-size: calc(var(--pw) * .028); color: var(--ink2); margin: 2% 0 0; }
+.liste ul { list-style: none; margin: 0; padding: 1% 0 3%; display: flex; flex-direction: column; justify-content: space-evenly; flex: 1; }
+.liste li .sat { display: flex; align-items: baseline; gap: 8px; font: 500 calc(var(--pw) * .046)/1.2 var(--serif); }
+.liste li .sat::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted rgba(34, 26, 21, .35); translate: 0 -3px; }
+.liste li .fiyat { order: 2; font: 500 calc(var(--pw) * .033) var(--sans); color: var(--ink); white-space: nowrap; }
+.liste li p { margin: 1% 0 0; font-size: max(11px, calc(var(--pw) * .032)); color: var(--ink2); line-height: 1.4; }
+.liste .im { display: inline-block; font: 600 calc(var(--pw) * .021) var(--sans); letter-spacing: .08em; padding: 1px 6px; border-radius: 999px; margin-left: 4px; vertical-align: middle; }
+.im.v { background: rgba(92, 122, 62, .15); color: #3f5a28; } .im.a { background: rgba(216, 65, 47, .12); color: #b3321f; } .im.s { background: rgba(227, 163, 59, .2); color: #8a5a12; }
+.liste footer { display: flex; justify-content: space-between; font: 500 calc(var(--pw) * .024) var(--sans); letter-spacing: .2em; color: var(--ink2); border-top: 1px solid rgba(34, 26, 21, .12); padding-top: 3%; margin-top: 3%; }
+/* arka kapak */
+.arka-kapak { background: radial-gradient(ellipse at 70% 80%, #8e2a1f, #5a1712 60%, #3d0f0c); color: rgba(242, 233, 220, .85); display: grid; place-items: center; text-align: center; padding: 14%; border-radius: 12px 4px 4px 12px; font-size: calc(var(--pw) * .032); }
+.arka-kapak b { display: block; font: 300 italic calc(var(--pw) * .1)/1 var(--serif); color: var(--oro); margin-bottom: 8%; }
+
+.kumanda { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 8px; }
+.kumanda button { width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--hair); background: rgba(242, 233, 220, .04); color: var(--crema); font-size: 20px; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+.kumanda button:hover:not(:disabled) { background: var(--crema); color: var(--nero); }
+.kumanda button:disabled { opacity: .3; cursor: default; }
+.kumanda output { min-width: 190px; text-align: center; font: 400 italic 22px var(--serif); color: #e3d7c9; }
+.kumanda output small { display: block; font: 500 11px var(--sans); font-style: normal; letter-spacing: .24em; color: #9f9285; text-transform: uppercase; }
+.yardim { text-align: center; color: #8f8377; font-size: 13px; margin: 14px 0 0; }
+.duz { max-width: 760px; margin: 40px auto 0; border-top: 1px solid var(--hair); }
+.duz summary { cursor: pointer; padding: 18px 0; list-style: none; text-align: center; color: #cbbfb2; font-size: 14px; letter-spacing: .06em; } .duz summary::-webkit-details-marker { display: none; }
+.duz summary:hover { color: #fff; }
+.duz h3 { font: 400 italic 30px var(--serif); color: var(--oro); margin: 26px 0 10px; }
+.duz ul { list-style: none; padding: 0; margin: 0; }
+.duz li { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+.duz li span { color: #a99c8f; font-size: 14px; display: block; } .duz li b { font-weight: 500; white-space: nowrap; }
+
+/* hikâye */
+.hikaye .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
+.hikaye .fotolar { position: relative; }
+.hikaye .f1 { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; width: 82%; }
+.hikaye .f2 { position: absolute; right: 0; bottom: -70px; width: 44%; border-radius: 20px; overflow: hidden; aspect-ratio: 3 / 4; border: 8px solid var(--nero); }
+.hikaye .f1 img, .hikaye .f2 img { width: 100%; height: 100%; object-fit: cover; }
+.hikaye p { color: #c3b7aa; max-width: 500px; font-size: 17px; }
+.sayi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 46px; border-top: 1px solid var(--hair); padding-top: 30px; }
+.sayi b { display: block; font: 300 52px/1 var(--serif); color: var(--oro); }
+.sayi span { font-size: 13px; color: #a99c8f; }
+
+/* fırın */
+.firin { background: var(--nero2); }
+.firin .izgara { display: grid; grid-template-columns: 1.1fr .9fr 1fr; gap: 24px; align-items: end; }
+.firin figure { margin: 0; border-radius: 22px; overflow: hidden; position: relative; }
+.firin figure img { width: 100%; height: 100%; object-fit: cover; }
+.firin figcaption { position: absolute; left: 18px; bottom: 16px; z-index: 2; font: 500 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; background: rgba(18, 15, 13, .7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 7px 12px; border-radius: 999px; }
+.firin .k1 { aspect-ratio: 3 / 4; } .firin .k2 { aspect-ratio: 3 / 5; } .firin .k3 { aspect-ratio: 4 / 5; }
+.firin .metin { grid-column: span 1; }
+.firin .metin p { color: #c3b7aa; }
+.adim { list-style: none; padding: 0; margin: 28px 0 0; counter-reset: a; }
+.adim li { counter-increment: a; display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--hair); color: #d7ccbf; }
+.adim li::before { content: "0" counter(a); font: 400 italic 22px var(--serif); color: var(--pomodoro); }
+
+/* salon bandı */
+.bant { position: relative; height: 92vh; min-height: 560px; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 0; }
+.bant img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bant::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(18, 15, 13, .35), rgba(18, 15, 13, .85)); }
+.bant blockquote { position: relative; z-index: 1; margin: 0; max-width: 900px; padding: 0 24px; font: 300 italic clamp(36px, 5vw, 74px)/1.08 var(--serif); }
+.bant cite { display: block; margin-top: 26px; font: 500 12px var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--oro); font-style: normal; }
+
+/* rezervasyon */
+.rez .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; }
+.rez .bilgi p { color: #b9ad9f; }
+.saatler { list-style: none; padding: 0; margin: 34px 0 0; }
+.saatler li { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--hair); color: #d7ccbf; }
+.saatler li span { color: #a99c8f; }
+.kart { background: var(--nero2); border: 1px solid var(--hair); border-radius: 28px; padding: 40px; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.alan { display: grid; gap: 8px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #a99c8f; }
+.alan.tam { grid-column: 1 / -1; }
+.alan input, .alan textarea { font: 400 16px var(--sans); letter-spacing: 0; text-transform: none; color: #fff; background: rgba(242, 233, 220, .05); border: 1px solid var(--hair); border-radius: 14px; padding: 13px 15px; }
+.alan input:focus, .alan textarea:focus { outline: 0; border-color: var(--oro); }
+.alan [aria-invalid="true"], .saat[aria-invalid="true"] { border-color: #f08a73; }
+.alan input[type="date"] { color-scheme: dark; }
+.kisi { display: flex; align-items: center; gap: 0; border: 1px solid var(--hair); border-radius: 14px; background: rgba(242, 233, 220, .05); height: 50px; }
+.kisi button { width: 50px; height: 100%; border: 0; background: none; color: var(--crema); font-size: 20px; cursor: pointer; }
+.kisi output { flex: 1; text-align: center; font: 500 16px var(--sans); letter-spacing: 0; color: #fff; text-transform: none; }
+.saat { grid-column: 1 / -1; border: 1px solid transparent; border-radius: 16px; margin: 0; padding: 0; }
+.saat legend { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #a99c8f; margin-bottom: 8px; padding: 0; }
+.saat div { display: flex; flex-wrap: wrap; gap: 8px; }
+.saat label { position: relative; }
+.saat input { position: absolute; opacity: 0; pointer-events: none; }
+.saat span { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--hair); font-size: 14px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.saat label:hover span { border-color: rgba(242, 233, 220, .45); }
+.saat input:checked + span { background: var(--oro); color: var(--nero); border-color: var(--oro); }
+.saat input:focus-visible + span { outline: 2px solid var(--oro); outline-offset: 2px; }
+.form .btn { grid-column: 1 / -1; justify-self: start; }
+.durum { grid-column: 1 / -1; margin: 0; min-height: 1.6em; font-size: 14px; color: #f2d7a6; }
+
+/* alt bilgi */
+footer.alt { border-top: 1px solid var(--hair); padding: 70px 0 34px; font-size: 14px; color: #a99c8f; }
+footer.alt .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+footer.alt h3 { font: 500 12px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--crema); margin-bottom: 14px; }
+footer.alt ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+footer.alt a { text-decoration: none; } footer.alt a:hover { color: #fff; }
+.telif { grid-column: 1 / -1; border-top: 1px solid var(--hair); padding-top: 22px; margin-top: 26px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 13px; }
+
+/* paralaks */
+.js .px { overflow: hidden; }
+.js .px > img { scale: var(--pxs, 1.25); will-change: translate; }
+
+/* yüzen masa düğmesi */
+.yuzen { display: inline-flex; align-items: center; gap: 12px; position: fixed; z-index: 45; right: max(32px, calc((100vw - 1240px) / 2)); bottom: 32px; height: 62px; padding: 0 28px 0 22px; border-radius: 999px; background: var(--pomodoro); color: #fff; text-decoration: none; font: 500 14px var(--sans); letter-spacing: .08em; box-shadow: 0 18px 36px -12px rgba(216, 65, 47, .6), 0 0 0 1px rgba(255, 255, 255, .1) inset; transform: translateY(24px) scale(.9); opacity: 0; visibility: hidden; transition: transform .45s var(--ease), opacity .35s, visibility 0s .45s, background .25s; }
+.yuzen.gor { transform: none; opacity: 1; visibility: visible; transition: transform .45s var(--ease), opacity .35s, background .25s; }
+.yuzen.gor:hover { background: #e8573f; transform: translateY(-3px); }
+.yuzen svg { width: 22px; height: 22px; flex: none; }
+.yuzen::before { content: ""; position: absolute; inset: 0; border-radius: inherit; animation: nabiz 2.8s ease-out infinite; pointer-events: none; }
+@keyframes nabiz { 0% { box-shadow: 0 0 0 0 rgba(227, 163, 59, .55); } 70%, 100% { box-shadow: 0 0 0 14px rgba(227, 163, 59, 0); } }
+
+/* beliriş */
+.js .rv { opacity: 0; transform: translateY(30px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.js .rv.gor { opacity: 1; transform: none; }
+
+@media (max-width: 1000px) {
+  .giris .wrap, .hikaye .wrap, .rez .wrap { grid-template-columns: 1fr; gap: 56px; min-height: 0; }
+  .kemer { justify-self: center; width: min(400px, 86%); }
+  .firin .izgara { grid-template-columns: 1fr 1fr; } .firin .metin { grid-column: 1 / -1; order: -1; }
+  .bas { flex-direction: column; align-items: start; }
+  section { padding: 100px 0; }
+  footer.alt .wrap { grid-template-columns: 1fr 1fr; }
+  .ust nav { display: none; }
+}
+@media (max-width: 760px) {
+  .sahne { --pw: min(360px, 86vw); height: calc(var(--ph) + 50px); perspective: 1800px; }
+  .kitap { --rx: 8deg; } .kitap.acik { --rx: 4deg; }
+  .kumanda output { min-width: 150px; font-size: 19px; }
+  .sekme { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; margin-inline: -24px; padding: 0 24px 6px; scrollbar-width: none; } .sekme::-webkit-scrollbar { display: none; }
+  .sekme button { flex: none; }
+}
+@media (max-width: 700px) {
+  .ornek .wrap { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 12px; }
+  .ust .wrap { height: 66px; } .ust .btn { display: none; }
+  .giris { padding-top: 20px; }
+  .rozet { left: -10px; bottom: 30px; width: 104px; height: 104px; font-size: 13px; } .rozet b { font-size: 24px; }
+  .form { grid-template-columns: 1fr; }
+  .kart { padding: 26px 20px; border-radius: 22px; }
+  .firin .izgara { grid-template-columns: 1fr; }
+  .hikaye .f2 { bottom: -40px; }
+  .yuzen { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); height: 56px; padding: 0 22px 0 18px; font-size: 13px; }
+  .sayi b { font-size: 40px; }
+  .serit div { font-size: 26px; }
+}
+/* kasma önlemi: telefonda kayan içeriğin üstündeki öğelerde bulanıklık yerine opak zemin */
+@media (max-width: 760px) { .ust.kay { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(18, 15, 13, .97); } .firin figcaption { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(18, 15, 13, .85); } }
+</style>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "WebPage", "name": "Örnek İtalyan restoranı sitesi tasarımı · Osteria Lume", "creator": { "@type": "Person", "name": "Mehmet Açıkgöz" } }
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="34" r="22" stroke="var(--oro)" stroke-width="2.4"/>
+    <path d="M24 20v9q0 7 8 7t8-7v-9M32 36v12" stroke="currentColor" stroke-width="2.6"/>
+    <path d="M32 13c-4 5-4.5 9.5 0 13.5 4.5-4 4-8.5 0-13.5z" fill="var(--pomodoro)" stroke="none"/>
+  </symbol>
+</svg>
+
+<div class="ornek" role="note">
+  <div class="wrap"><span><b>Kurgusal örnek tasarım.</b> Bu site Mehmet Açıkgöz tarafından yalnızca örnek amaçla hazırlanmıştır. “Osteria Lume” gerçek değildir; hiçbir şirket, işletme veya kişiyle bağlantısı yoktur. Fotoğraflar: Unsplash.</span><a href="../ornekler.html">← Tasarımlarıma dön</a></div>
+</div>
+
+<header class="ust" id="ust">
+  <div class="wrap">
+    <a class="logo" href="#icerik" aria-label="Osteria Lume, başa dön"><svg aria-hidden="true"><use href="#logo"/></svg><b>Osteria <i>Lume</i></b></a>
+    <nav aria-label="Ana menü"><a href="#menu">Menü</a><a href="#hikaye">Hikâye</a><a href="#firin">Fırın</a><a href="#rezervasyon">Saatler</a></nav>
+    <a class="btn" href="#rezervasyon">Masa ayırt</a>
+  </div>
+</header>
+
+<main id="icerik">
+  <div class="giris">
+    <div class="isik" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <p class="etiket">Odun ateşi · El açması makarna · 1987’den</p>
+        <h1><span>Ateş, un</span><span>ve biraz</span><span><em>zaman.</em></span></h1>
+        <p class="lead">Makarnayı her sabah elde açıyor, hamuru 48 saat dinlendiriyoruz. Gerisini 450 derecelik odun fırınına ve akşamın kendisine bırakıyoruz.</p>
+        <div class="eylem"><a class="btn" href="#menu">Menüyü açın</a><a class="btn btn-hat" href="#rezervasyon">Masa ayırtın</a></div>
+      </div>
+      <div class="kemer">
+        <div class="cer px" style="--pxs:1.18"><img src="img/restoran/giris.webp" alt="Çatala sarılmış domates soslu spagetti, siyah fon" width="1067" height="1600" fetchpriority="high"></div>
+        <div class="rozet" aria-hidden="true">
+          <svg viewBox="0 0 132 132"><defs><path id="rz" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1 -100 0"/></defs><text><textPath href="#rz">fatto a mano · ogni giorno · fatto a mano · ogni giorno ·</textPath></text></svg>
+          <span><b>48</b>saat<br>hamur</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="serit" aria-hidden="true"><div>
+    <span>Antipasti</span><span>Primi</span><span>Pizze</span><span>Secondi</span><span>Dolci</span><span>Vini</span><span>Antipasti</span><span>Primi</span><span>Pizze</span><span>Secondi</span><span>Dolci</span><span>Vini</span>
+  </div></div>
+
+  <section class="menu" id="menu" aria-labelledby="menu-h">
+    <div class="wrap bas">
+      <div><p class="etiket">La carta</p><h2 id="menu-h">Menüyü <em>açın.</em></h2></div>
+      <p>Masadaki deri kaplı menümüzün aynısı. Sayfayı tutup gerçek bir kitap gibi sürükleyin, dokunun ya da yön tuşlarını kullanın; tabaklar fotoğraflarıyla birlikte açılır.</p>
+    </div>
+    <div class="wrap sekme" id="sekme" role="toolbar" aria-label="Menü bölümleri"></div>
+    <div class="sahne" id="sahne" tabindex="0" role="region" aria-roledescription="menü kitabı" aria-label="3B menü kitabı. Sayfa çevirmek için sol ve sağ ok tuşları.">
+      <div class="golge" aria-hidden="true"></div>
+      <div class="kitap" id="kitap"><div class="yigin sol"></div><div class="yigin sag"></div></div>
+    </div>
+    <div class="kumanda">
+      <button type="button" id="geri" aria-label="Önceki sayfa">←</button>
+      <output id="sayfa" aria-live="polite"></output>
+      <button type="button" id="ileri" aria-label="Sonraki sayfa">→</button>
+    </div>
+    <p class="yardim">İpucu: sayfayı tutup sürükleyin ya da kitabın sağına dokunun ileri, soluna dokunun geri.</p>
+    <div class="wrap"><details class="duz" id="duz"><summary>Menüyü düz liste olarak görün</summary><div id="duzIc"></div></details></div>
+  </section>
+
+  <section class="hikaye" id="hikaye" aria-labelledby="hikaye-h">
+    <div class="wrap">
+      <div class="fotolar rv">
+        <div class="f1 px" style="--pxs:1.2"><img src="img/restoran/eller.webp" alt="Makarna makinesinden çıkan taze tagliatelleyi elle ayıran aşçı" width="950" height="1400" loading="lazy" decoding="async"></div>
+        <div class="f2 px" style="--pxs:1.3"><img src="img/restoran/ucan.webp" alt="Havada süzülen penne, domates ve fesleğen" width="933" height="1400" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="rv">
+        <p class="etiket">Hikâyemiz</p>
+        <h2 class="b" id="hikaye-h">Nonna’nın tarifi, <em>bizim ateşimiz.</em></h2>
+        <p>1987’de küçük bir mahalle mutfağı olarak açıldık. Tarifler hâlâ aynı defterden geliyor; değişen tek şey fırının büyüklüğü ve masaların sayısı.</p>
+        <p>Unumuz İtalya’dan, domatesimiz ve peynirimiz yakındaki çiftliklerden. Her gün yalnızca o gün açılan hamur kadar makarna pişiriyoruz.</p>
+        <div class="sayi"><div><b>48</b><span>saat dinlenen hamur</span></div><div><b>450°</b><span>odun fırını</span></div><div><b>38</b><span>yılda tek defter</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="firin" id="firin" aria-labelledby="firin-h">
+    <div class="wrap izgara">
+      <div class="metin rv">
+        <p class="etiket">Fırın ve mutfak</p>
+        <h2 class="b" id="firin-h" style="font-size:clamp(40px,4.4vw,68px)">Doksan saniyede <em>bir pizza.</em></h2>
+        <ol class="adim"><li>Hamur 48 saat soğukta dinlenir, hafif ve çıtır olur.</li><li>Elde açılır; merdane değmez, kenarlar havada kalır.</li><li>450 derecede, meşe odunuyla 90 saniye pişer.</li></ol>
+      </div>
+      <figure class="k1 px rv"><img src="img/restoran/firin.webp" alt="Ahşap tezgâhta servis edilen odun fırını pizzası" width="933" height="1400" loading="lazy" decoding="async"><figcaption>Forno a legna</figcaption></figure>
+      <figure class="k2 px rv"><img src="img/restoran/mutfak.webp" alt="Ocakta buharı tüten tavada makarna" width="933" height="1400" loading="lazy" decoding="async"><figcaption>Cucina</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="bant px" aria-label="Salon" style="--pxs:1.22">
+    <img src="img/restoran/salon.webp" alt="Loş, sıcak ışıklı restoran salonu ve ahşap masalar" width="1193" height="1800" loading="lazy" decoding="async">
+    <blockquote>“Burada kimse acele etmez. Önce şarap gelir, sonra sohbet, en son da hesap.”<cite>Akşam şefimiz</cite></blockquote>
+  </section>
+
+  <section class="rez" id="rezervasyon" aria-labelledby="rez-h">
+    <div class="wrap">
+      <div class="bilgi rv">
+        <p class="etiket">Prenotazione</p>
+        <h2 class="b" id="rez-h">Masanız <em>hazır olsun.</em></h2>
+        <p>Rezervasyonlar aynı gün onaylanır. Sekiz kişiden kalabalık gruplar ve özel akşamlar için bize yazın.</p>
+        <ul class="saatler"><li>Salı–Perşembe <span>18.00–23.30</span></li><li>Cuma–Cumartesi <span>12.00–00.30</span></li><li>Pazar <span>12.00–22.00</span></li><li>Pazartesi <span>Kapalı</span></li></ul>
+      </div>
+      <div class="kart rv">
+        <form class="form" id="rezForm" novalidate>
+          <label class="alan">Tarih<input type="date" name="tarih" id="fTarih" required></label>
+          <div class="alan"><span id="kisiE">Kişi</span><div class="kisi" role="group" aria-labelledby="kisiE"><button type="button" data-k="-1" aria-label="Bir kişi azalt">−</button><output id="kisi" aria-live="polite">2</output><button type="button" data-k="1" aria-label="Bir kişi ekle">+</button></div></div>
+          <fieldset class="saat" id="saat"><legend>Saat</legend><div>
+            <label><input type="radio" name="saat" value="18.30"><span>18.30</span></label><label><input type="radio" name="saat" value="19.00"><span>19.00</span></label><label><input type="radio" name="saat" value="19.30"><span>19.30</span></label><label><input type="radio" name="saat" value="20.00"><span>20.00</span></label><label><input type="radio" name="saat" value="20.30"><span>20.30</span></label><label><input type="radio" name="saat" value="21.00"><span>21.00</span></label><label><input type="radio" name="saat" value="21.30"><span>21.30</span></label>
+          </div></fieldset>
+          <label class="alan">Adınız<input name="ad" autocomplete="name" required></label>
+          <label class="alan">Telefon<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+          <label class="alan tam">Notunuz (doğum günü, alerji…)<textarea name="not" rows="2"></textarea></label>
+          <button class="btn" type="submit">Masa ayırt</button>
+          <p class="durum" id="durum" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="alt">
+  <div class="wrap">
+    <div><a class="logo" href="#icerik"><svg aria-hidden="true" style="color:var(--crema)"><use href="#logo"/></svg><b>Osteria <i>Lume</i></b></a><p style="margin:16px 0 0;max-width:300px">El açması makarna ve odun fırını pizzası. Örnek Mahallesi, İstanbul.</p></div>
+    <div><h3>Keşfet</h3><ul><li><a href="#menu">Menü</a></li><li><a href="#hikaye">Hikâye</a></li><li><a href="#firin">Fırın</a></li><li><a href="#rezervasyon">Rezervasyon</a></li></ul></div>
+    <div><h3>İletişim</h3><ul><li><a href="tel:+900000000000">+90 000 000 00 00</a></li><li>Örnek Cad. No: 0, İstanbul</li></ul></div>
+    <div class="telif"><span>Bu site Mehmet Açıkgöz tarafından kurgusal olarak, yalnızca örnek amaçla hazırlanmıştır. Osteria Lume gerçek bir işletme değildir ve hiçbir şirket, işletme veya kişiyle bağlantısı yoktur. Adres, telefon, menü ve fiyatlar temsilîdir. Fotoğraflar Unsplash lisansıyla kullanılmıştır.</span><span>Tasarım ve kod: <a href="../index.html">Mehmet Açıkgöz</a></span></div>
+  </div>
+</footer>
+
+<a class="yuzen" id="yuzen" href="#rezervasyon" aria-label="Masa ayırt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Masa ayırt</a>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = false, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // ===== menü verisi (temsilî fiyatlar) · v: vejetaryen, a: acılı, s: şefin önerisi
+  var MENU = [
+    { k: 'Antipasti', tr: 'Başlangıçlar', g: 'antipasti', alt: 'Domatesli bruschetta tahtası', soz: 'Paylaşmak için küçük tabaklar; ekmek her sabah fırından.', y: [
+      ['Burrata e pomodori', 'Puglia burratası, köz domates, fesleğen yağı', 520, 'v s'],
+      ['Bruschetta al pomodoro', 'Ekşi mayalı ekmek, domates, sarımsak, zeytinyağı', 340, 'v'],
+      ['Carpaccio di manzo', 'İnce dana, roka, parmesan, limon', 590, ''],
+      ['Arancini', 'Safranlı risotto topları, mozzarella', 390, 'v'],
+      ['Polpo alla griglia', 'Izgara ahtapot, patates, kapari', 680, ''] ] },
+    { k: 'Primi', tr: 'Makarnalar', g: 'primi', alt: 'Siyah tabakta çıtır et dilimleriyle spagetti', soz: 'Her sabah elde açılır; glütensiz seçeneği sorun.', y: [
+      ['Tagliatelle al ragù', 'Sekiz saat pişen dana ragù, parmesan', 620, 's'],
+      ['Cacio e pepe', 'Tonnarelli, pecorino, taze çekilmiş karabiber', 540, 'v'],
+      ['Carbonara', 'Yumurta sarısı, dana guanciale, pecorino', 590, ''],
+      ['Pappardelle ai funghi', 'Yabani mantar, kekik, kahverengi tereyağı', 610, 'v'],
+      ['Linguine alle vongole', 'Akivades, beyaz şarap, maydanoz, acı biber', 690, 'a'] ] },
+    { k: 'Pizze', tr: 'Odun fırını', g: 'pizze', alt: 'Domates ve fesleğenli margherita pizza', soz: '48 saat dinlenen hamur, 450 derecede 90 saniye.', y: [
+      ['Margherita', 'San Marzano domates, fior di latte, fesleğen', 480, 'v'],
+      ['Diavola', 'Acı dana salam, mozzarella, bal', 560, 'a'],
+      ['Quattro formaggi', 'Gorgonzola, taleggio, parmesan, mozzarella', 590, 'v'],
+      ['Tartufo', 'Trüf kreması, mantar, fior di latte', 690, 'v'],
+      ['Lume', 'Köz biber, stracciatella, fesleğen, limon kabuğu', 620, 'v s'] ] },
+    { k: 'Secondi', tr: 'Ana yemekler', g: 'secondi', alt: 'Siyah tabakta ızgara balık', soz: 'Günün balığı tezgâhta; garsonunuza sorun.', y: [
+      ['Branzino al forno', 'Fırında levrek, limon, rezene', 890, 's'],
+      ['Bistecca', '300 g dana antrikot, roka, parmesan', 1450, ''],
+      ['Pollo alla diavola', 'Acılı ızgara piliç, fırın patates', 760, 'a'],
+      ['Saltimbocca', 'Dana bonfile, adaçayı, beyaz şarap sosu', 940, ''],
+      ['Parmigiana', 'Fırında patlıcan, domates, parmesan', 580, 'v'] ] },
+    { k: 'Dolci', tr: 'Tatlılar', g: 'dolci', alt: 'Kadehte kakaolu tiramisu', soz: 'Hepsi bu mutfakta, bu sabah yapıldı.', y: [
+      ['Tiramisù', 'Mascarpone, espresso, kakao', 360, 'v s'],
+      ['Panna cotta', 'Vanilya, orman meyvesi sosu', 320, 'v'],
+      ['Cannoli siciliani', 'Ricotta, portakal kabuğu, fıstık', 340, 'v'],
+      ['Affogato', 'Vanilyalı dondurma, sıcak espresso', 260, 'v'] ] },
+    { k: 'Vini', tr: 'Şarap ve içecek', g: 'vini', alt: 'Siyah fonda kırmızı şarap kadehi', soz: 'Kadeh / şişe. Sommelierimiz eşleştirme önerir.', y: [
+      ['Chianti Classico', 'Toskana · kırmızı · kadeh / şişe', '420 / 1.900', 's'],
+      ['Montepulciano d’Abruzzo', 'Abruzzo · kırmızı', '380 / 1.700', ''],
+      ['Pinot Grigio', 'Veneto · beyaz', '360 / 1.600', ''],
+      ['Prosecco', 'Veneto · köpüklü', '390 / 1.750', ''],
+      ['Spritz della casa', 'Portakal acısı, prosecco, soda', 450, ''],
+      ['Limonata', 'Ev yapımı, nane', 140, ''] ] }
+  ];
+  var IM = { v: ['v', 'V', 'Vejetaryen'], a: ['a', 'ACI', 'Acılı'], s: ['s', 'ŞEF', 'Şefin önerisi'] };
+  function imler(t) { return t.split(' ').filter(Boolean).map(function (x) { return '<abbr class="im ' + IM[x][0] + '" title="' + IM[x][2] + '">' + IM[x][1] + '</abbr>'; }).join(''); }
+  function fiyat(f) { return typeof f === 'number' ? f.toLocaleString('tr-TR') + ' ₺' : f + ' ₺'; }
+
+  // ===== sayfalar: yaprak i'nin önü = sağ sayfa, arkası = bir sonraki açılışın sol sayfası
+  var LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>';
+  function kapak() { return '<div class="yuz on kapak"><div class="cerceve"></div><div style="position:relative;color:var(--crema)">' + LOGO + '<div class="ad">OSTERIA LUME</div><div class="baslik">Menù</div><div class="alt">dal 1987 · fatto a mano</div></div><div class="ipucu">açmak için dokunun</div></div>'; }
+  function foto(m, i) { return '<div class="yuz arka foto"><img src="img/restoran/' + m.g + '.webp" alt="' + esc(m.alt) + '" loading="lazy" decoding="async"><div class="yazi"><div class="no">0' + (i + 1) + ' / 0' + MENU.length + '</div><h3>' + m.k + '</h3><p>' + esc(m.soz) + '</p></div></div>'; }
+  function liste(m, i) {
+    return '<div class="yuz on liste"><header><div class="ust-k">' + m.k + '</div><h4>' + m.tr + '</h4></header><ul>' +
+      m.y.map(function (y) { return '<li><div class="sat"><span>' + esc(y[0]) + imler(y[3]) + '</span><span class="fiyat">' + fiyat(y[2]) + '</span></div><p>' + esc(y[1]) + '</p></li>'; }).join('') +
+      '</ul><footer><span>OSTERIA LUME</span><span>' + (i * 2 + 2) + '</span></footer></div>'; }
+  function arkaKapak() { return '<div class="yuz arka arka-kapak"><div><b>Buon appetito.</b>Alerjenler için lütfen garsonunuza danışın. Fiyatlara KDV dahildir; servis ücreti alınmaz.<br><br><span style="letter-spacing:.3em;color:var(--oro)">GRAZIE</span></div></div>'; }
+
+  var kitap = $('#kitap'), sahne = $('#sahne'), html = '';
+  html += '<div class="yaprak ilk">' + kapak() + foto(MENU[0], 0) + '</div>';
+  MENU.forEach(function (m, i) { html += '<div class="yaprak">' + liste(m, i) + (i < MENU.length - 1 ? foto(MENU[i + 1], i + 1) : arkaKapak()) + '</div>'; });
+  kitap.insertAdjacentHTML('beforeend', html);
+  var Y = $$('.yaprak'), N = Y.length, t = 0, yan = 'sag', mob = matchMedia('(max-width: 760px)');
+
+  // düz liste (erişilebilir ve hızlı göz atma)
+  $('#duzIc').innerHTML = MENU.map(function (m) { return '<h3>' + m.k + ' · ' + m.tr + '</h3><ul>' + m.y.map(function (y) { return '<li><div>' + esc(y[0]) + '<span>' + esc(y[1]) + '</span></div><b>' + fiyat(y[2]) + '</b></li>'; }).join('') + '</ul>'; }).join('');
+
+  // sekmeler
+  var sekme = $('#sekme');
+  sekme.innerHTML = '<button type="button" data-c="-1">Kapak</button>' + MENU.map(function (m, i) { return '<button type="button" data-c="' + i + '">' + m.k + '</button>'; }).join('');
+  var SB = $$('#sekme button');
+
+  // önce yükseklik, sonra dönüş: sürükleme ve geçişler aynı biçimde kalır, açı düzgün ara değer alır
+  function zYaz(i, cevrik) { return cevrik ? 'translateZ(' + ((i + 1) * 1.2) + 'px) rotateY(-180deg)' : 'translateZ(' + ((N - i) * 1.2) + 'px) rotateY(0deg)'; }
+  function ofset(tt, yy) { return mob.matches ? (yy === 'sag' ? -.5 : .5) : (tt === 0 ? -.5 : tt === N ? .5 : 0); }
+  function ciz(eskiT) {
+    var ileri = t > eskiT, sira = 0;
+    var idx = Y.map(function (_, i) { return i; }); if (!ileri) idx.reverse();
+    idx.forEach(function (i) {
+      var y = Y[i], c = i < t, once = y.classList.contains('cevrik');
+      if (c !== once) {
+        var gec = reduce ? 0 : sira++ * 110;
+        y.style.transitionDelay = gec + 'ms'; y.classList.toggle('cevrik', c);
+        // dönen yaprak geçiş boyunca en üstte kalsın
+        y.style.zIndex = 50 + sira;
+        setTimeout(function () { y.classList.add('donuyor'); }, gec);
+        setTimeout(function () { y.classList.remove('donuyor'); y.style.zIndex = ''; y.style.transitionDelay = ''; }, gec + 1200);
+      }
+      y.style.transform = zYaz(i, c);
+    });
+    konum();
+  }
+  function konum() {
+    var off = ofset(t, yan);
+    kitap.style.setProperty('--kx', off);
+    kitap.classList.toggle('acik', t > 0); kitap.classList.toggle('son', t === N);
+    $('.golge').style.width = 'calc(var(--pw) * ' + (t > 0 && t < N && !mob.matches ? 2.1 : 1.1) + ')';
+    $('.golge').style.translate = 'calc(-50% + ' + off + ' * var(--pw)) 0';
+    // gösterge
+    var c = t - 1, ad, alt;
+    if (t === 0 && (yan === 'sag' || !mob.matches)) { ad = 'Kapak'; alt = 'Menù'; c = -1; }
+    else if (t === N && (yan === 'sol' || !mob.matches)) { ad = 'Buon appetito'; alt = 'Arka kapak'; c = 99; }
+    else { ad = MENU[c].k; alt = MENU[c].tr; }
+    $('#sayfa').innerHTML = '<small>' + alt + '</small>' + ad;
+    SB.forEach(function (b) { b.setAttribute('aria-current', String(+b.dataset.c === c)); });
+    $('#geri').disabled = t === 0 && (yan === 'sag' || !mob.matches);
+    $('#ileri').disabled = t === N && (yan === 'sol' || !mob.matches);
+  }
+  function git(yeniT, yeniYan) { var e = t; t = Math.max(0, Math.min(N, yeniT)); yan = yeniYan || yan; ciz(e); }
+  function ileri() {
+    if (mob.matches) { if (yan === 'sag') { if (t < N) git(t + 1, 'sol'); } else if (t < N) { yan = 'sag'; konum(); } }
+    else if (t < N) git(t + 1);
+  }
+  function geri() {
+    if (mob.matches) { if (yan === 'sol') git(t - 1, 'sag'); else if (t > 0) { yan = 'sol'; konum(); } }
+    else if (t > 0) git(t - 1);
+  }
+  $('#ileri').addEventListener('click', ileri); $('#geri').addEventListener('click', geri);
+  SB.forEach(function (b) { b.addEventListener('click', function () { var c = +b.dataset.c; git(c + 1, 'sag'); if (c >= 0) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' }); }); });
+  // tıkla: sağ yarı ileri, sol yarı geri
+  var surukle = false;
+  sahne.addEventListener('click', function (e) { if (surukle) return; var r = sahne.getBoundingClientRect(), x = e.clientX - r.left;
+    if (mob.matches) (x < r.width * .3 ? geri : ileri)(); else (x > r.width / 2 ? ileri : geri)(); });
+  sahne.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { ileri(); e.preventDefault(); } else if (e.key === 'ArrowLeft') { geri(); e.preventDefault(); } });
+  // sürükle (fare ve dokunmatik): sayfa parmağı izler; yeterince çekilir ya da savrulursa çevrilir, yoksa yerine oturur
+  var d = null;
+  function basla(dir) {
+    var m = mob.matches, L = null, hT = t, hY = yan;
+    if (dir > 0) { if (m ? (yan === 'sag' && t < N) : t < N) { L = t; hT = t + 1; hY = 'sol'; } else if (m && yan === 'sol' && t < N) hY = 'sag'; else return false; }
+    else { if (m ? yan === 'sol' : t > 0) { L = t - 1; hT = t - 1; hY = 'sag'; } else if (m && yan === 'sag' && t > 0) hY = 'sol'; else return false; }
+    if (!m) hY = 'sag';
+    d.dir = dir; d.L = L; d.hT = hT; d.hY = hY; d.k0 = ofset(t, yan); d.k1 = ofset(hT, hY); d.p = 0;
+    kitap.classList.add('surukleniyor'); sahne.classList.add('tutuyor');
+    if (L !== null) { Y[L].classList.add('el'); Y[L].style.transitionDelay = ''; }
+    return true;
+  }
+  function uygula(p) {
+    d.p = p; kitap.style.setProperty('--kx', (d.k0 + (d.k1 - d.k0) * p).toFixed(4));
+    if (d.L === null) return;
+    var y = Y[d.L], pr = d.dir > 0 ? p : 1 - p; // pr: 0 sağda düz, 1 sola çevrilmiş
+    y.style.transform = 'translateZ(' + ((N + 2) * 1.2) + 'px) rotateY(' + (-180 * pr).toFixed(2) + 'deg)';
+    y.style.setProperty('--p', pr.toFixed(3)); y.style.setProperty('--isik', Math.sin(pr * Math.PI).toFixed(3));
+  }
+  function birak() {
+    if (!d) return; var o = d; d = null;
+    if (!o.mod) return;
+    var hizli = Math.abs(o.v || 0) > .45 && Math.sign(o.v) === -o.dir, tamam = o.p > .4 || (hizli && o.p > .04);
+    kitap.classList.remove('surukleniyor'); sahne.classList.remove('tutuyor');
+    if (o.L !== null) { var y = Y[o.L], kal = tamam ? 1 - o.p : o.p; y.classList.remove('el'); y.style.removeProperty('--p'); y.style.removeProperty('--isik');
+      y.style.transitionDuration = Math.max(.3, kal * 1.15).toFixed(2) + 's'; setTimeout(function () { y.style.transitionDuration = ''; }, 1300); }
+    if (tamam) { var e0 = t; t = o.hT; yan = o.hY; ciz(e0); } else ciz(t);
+    setTimeout(function () { surukle = false; }, 60);
+  }
+  sahne.addEventListener('pointerdown', function (e) { if (e.button !== 0 || d) return; d = { x: e.clientX, y: e.clientY, id: e.pointerId, lx: e.clientX, lt: performance.now(), v: 0, mod: false }; });
+  sahne.addEventListener('pointermove', function (e) {
+    if (!d || e.pointerId !== d.id) return; var dx = e.clientX - d.x, dy = e.clientY - d.y, now = performance.now();
+    if (!d.mod) {
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) { if (!basla(dx < 0 ? 1 : -1)) { d = null; return; } d.mod = true; surukle = true; try { sahne.setPointerCapture(d.id); } catch (er) {} }
+      else if (Math.abs(dy) > 12) d = null;
+      return;
+    }
+    if (now > d.lt) { d.v = d.v * .6 + (e.clientX - d.lx) / (now - d.lt) * .4; d.lx = e.clientX; d.lt = now; }
+    var W = kitap.offsetWidth / 2 * (mob.matches ? .8 : 1.25);
+    uygula(Math.max(0, Math.min(1, -d.dir * dx / W)));
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { sahne.addEventListener(n, birak); });
+
+  // fareyle eğ: kitap ışığa doğru döner, menü fotoğrafları ve yazıları ters yönlere kayar
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    sahne.addEventListener('mousemove', function (e) { if (d && d.mod) return; var r = sahne.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
+      kitap.classList.add('kayar'); kitap.style.setProperty('--ry', (nx * 10).toFixed(2) + 'deg'); kitap.style.setProperty('--rx', ((t > 0 ? 6 : 14) - ny * 8).toFixed(2) + 'deg');
+      kitap.style.setProperty('--mx', (nx * 2).toFixed(3)); kitap.style.setProperty('--my', (ny * 2).toFixed(3)); });
+    sahne.addEventListener('mouseleave', function () { kitap.classList.remove('kayar'); ['--ry', '--rx', '--mx', '--my'].forEach(function (p) { kitap.style.removeProperty(p); }); });
+  }
+  // ekran genişliği değişince geçerli bir sayfada kal (kapak sağda, arka kapak solda)
+  mob.addEventListener('change', function () { yan = t === N ? 'sol' : 'sag'; konum(); });
+  ciz(0);
+  // ekrana gelince kapak hafifçe aralanır (ipucu)
+  if ('IntersectionObserver' in window && !reduce) { var ko = new IntersectionObserver(function (es) { if (es[0].isIntersecting && t === 0) { kitap.classList.add('goz'); ko.disconnect(); } }, { threshold: .6 }); ko.observe(sahne); }
+
+  // ===== üst menü gölgesi, paralaks, yüzen düğme
+  var ust = $('#ust'), yz = $('#yuzen'), rezB = $('#rezervasyon'), PX = $$('.px').map(function (k) { return { k: k, im: k.querySelector('img'), s: parseFloat(k.style.getPropertyValue('--pxs')) || 1.25 }; }), bekliyor = false;
+  function kare() { bekliyor = false; var vh = innerHeight, y = scrollY;
+    ust.classList.toggle('kay', y > 40);
+    if (!reduce) PX.forEach(function (o) { var r = o.k.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
+      var p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));
+      o.im.style.translate = '0 ' + (-p * (o.s - 1) / 2 * r.height * .92).toFixed(1) + 'px'; });
+    // menü kitabı: sayfa kaydıkça fotoğraflar kendi çerçevelerinde yavaşça iner
+    if (!reduce) { var rs = sahne.getBoundingClientRect(); if (rs.bottom > 0 && rs.top < vh) kitap.style.setProperty('--sy', Math.max(-1, Math.min(1, (rs.top + rs.height / 2 - vh / 2) / vh)).toFixed(3)); }
+    var rr = rezB.getBoundingClientRect(); yz.classList.toggle('gor', y > vh * .7 && !(rr.top < vh * .85 && rr.bottom > 0));
+  }
+  function iste() { if (!bekliyor) { bekliyor = true; requestAnimationFrame(kare); } }
+  addEventListener('scroll', iste, { passive: true }); addEventListener('resize', iste); addEventListener('load', iste); kare();
+
+  // ===== rezervasyon (örnek: gönderim yapılmaz)
+  var bugun = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10), fT = $('#fTarih'), kisi = 2;
+  fT.min = bugun;
+  $$('.kisi button').forEach(function (b) { b.addEventListener('click', function () { kisi = Math.max(1, Math.min(12, kisi + +b.dataset.k)); $('#kisi').textContent = kisi; }); });
+  var form = $('#rezForm'), durum = $('#durum');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); var ilk = null;
+    $$('#rezForm [required]').forEach(function (el) { var bos = !el.value.trim(); el.setAttribute('aria-invalid', bos); if (bos && !ilk) ilk = el; });
+    var s = form.querySelector('[name=saat]:checked'); $('#saat').setAttribute('aria-invalid', !s); if (!s && !ilk) ilk = form.querySelector('[name=saat]');
+    if (ilk) { durum.textContent = 'Lütfen işaretli alanları doldurun.'; ilk.focus(); return; }
+    if (fT.value < bugun) { fT.setAttribute('aria-invalid', true); durum.textContent = 'Geçmiş bir tarih seçilemez.'; fT.focus(); return; }
+    durum.textContent = 'Bu bir örnek tasarım: ' + kisi + ' kişilik, saat ' + s.value + ' talebiniz gönderilmedi. Gerçek sitede restoranın WhatsApp’ına ya da rezervasyon sistemine düşer.';
+  });
+
+  // beliriş
+  var rv = $$('.rv');
+  if ('IntersectionObserver' in window && !reduce) { var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('gor'); io.unobserve(en.target); } }); }, { threshold: .12 }); rv.forEach(function (el) { io.observe(el); }); }
+  else rv.forEach(function (el) { el.classList.add('gor'); });
+})();
+</script>
+</body>
+</html>

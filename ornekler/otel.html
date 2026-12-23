@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Defne Koy Otel · Örnek otel sitesi tasarımı</title>
+<meta name="description" content="Kurgusal örnek: butik oteller için web sitesi tasarımı; odalar, restoran, spa, etkinlik, transfer, galeri, konum ve rezervasyon talebi. Tasarım: Mehmet Açıkgöz.">
+<!-- Örnek tasarım: kurgusal işletme. Arama sonuçlarında gerçek otel gibi görünmesin. -->
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#2f3b2c">
+<link rel="icon" type="image/svg+xml" href="img/otel/logo.svg">
+<link rel="preload" as="image" href="img/otel/giris.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Palet logodan: defne yeşili, yaprak, bronz gün batımı, kum */
+:root { --defne: #2f3b2c; --defne2: #3e4c39; --yaprak: #7b8a5a; --bronz: #b8743f; --kum: #f5f0e7; --kagit: #fffcf6; --ink: #1f271d; --ink2: #5a6355; --hair: rgba(31, 39, 29, .12);
+  --serif: "Cormorant Garamond", Georgia, serif; --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; --w: min(1240px, calc(100vw - 48px)); --ease: cubic-bezier(.2, .8, .2, 1); }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--kum); color: var(--ink); font: 400 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.02; margin: 0; letter-spacing: -.005em; }
+.wrap { width: var(--w); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--bronz); outline-offset: 3px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 90; background: var(--defne); color: #fff; padding: 10px 14px; } .skip:focus { top: 12px; }
+.ust-y { font: 500 12px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--bronz); margin: 0 0 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--defne); color: #fff; border: 0; padding: 14px 24px; font: 500 14px var(--sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .25s, color .25s; }
+.btn:hover { background: var(--bronz); }
+.btn-cam { background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.btn-cam:hover { background: #fff; color: var(--defne); }
+.lnk { text-decoration: none; font-weight: 500; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+.lnk:hover { color: var(--bronz); }
+
+/* örnek şeridi */
+.ornek { position: relative; z-index: 60; background: var(--ink); color: #d9d4c6; font-size: 13px; }
+.ornek .wrap { display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 38px; padding: 6px 0; line-height: 1.4; }
+.ornek b { color: #fff; font-weight: 600; }
+.ornek a { color: #fff; text-decoration: none; white-space: nowrap; } .ornek a:hover { text-decoration: underline; }
+
+/* üst menü: fotoğrafın üstünde şeffaf, kayınca kâğıt */
+.ust { position: fixed; z-index: 50; left: 0; right: 0; top: 38px; color: #fff; transition: background .35s, color .35s, top .35s, box-shadow .35s; }
+.ust.kay { top: 0; background: rgba(245, 240, 231, .92); color: var(--ink); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--hair); }
+.ust .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 84px; }
+.menu-ac { justify-self: start; display: inline-flex; align-items: center; gap: 12px; background: none; border: 0; color: inherit; font: 500 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; padding: 10px 0; }
+.menu-ac i { display: grid; gap: 6px; } .menu-ac i::before, .menu-ac i::after { content: ""; width: 26px; height: 1.5px; background: currentColor; }
+.logo { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; }
+.logo svg { width: 42px; height: 42px; }
+.logo b { font: 500 15px var(--serif); letter-spacing: .32em; text-transform: uppercase; margin-right: -.32em; }
+.ust .btn { justify-self: end; }
+.ust:not(.kay) .btn { background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); } .ust:not(.kay) .btn:hover { background: #fff; color: var(--defne); }
+.lg-ark, .lg-cizgi { stroke: currentColor; } .lg-dal { stroke: var(--yaprak); } .lg-yap { fill: var(--yaprak); } .lg-gun { fill: var(--bronz); }
+.ust:not(.kay) .lg-dal { stroke: #cdd5b4; } .ust:not(.kay) .lg-yap { fill: #cdd5b4; }
+
+/* tam ekran menü */
+.katman { position: fixed; inset: 0; z-index: 70; background: var(--defne); color: #efe9dc; display: grid; grid-template-columns: 1.1fr 1fr; opacity: 0; visibility: hidden; transition: opacity .45s var(--ease), visibility 0s .45s; }
+.katman.acik { opacity: 1; visibility: visible; transition: opacity .45s var(--ease); }
+.katman nav { padding: 120px 8vw 60px; display: flex; flex-direction: column; justify-content: center; }
+.katman ul { list-style: none; margin: 0; padding: 0; }
+.katman li { overflow: hidden; }
+.katman li a { display: inline-block; font: 400 clamp(36px, 4.6vw, 64px)/1.15 var(--serif); text-decoration: none; transform: translateY(110%); transition: transform .7s var(--ease), color .2s; }
+.katman.acik li a { transform: none; } .katman li a:hover { color: #e2b98f; }
+.katman li:nth-child(2) a { transition-delay: .04s; } .katman li:nth-child(3) a { transition-delay: .08s; } .katman li:nth-child(4) a { transition-delay: .12s; } .katman li:nth-child(5) a { transition-delay: .16s; } .katman li:nth-child(6) a { transition-delay: .2s; } .katman li:nth-child(7) a { transition-delay: .24s; }
+.katman .alt { margin-top: 40px; font-size: 14px; color: #b9bfa9; display: flex; gap: 28px; flex-wrap: wrap; }
+.katman figure { margin: 0; overflow: hidden; }
+.katman figure img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.4s var(--ease); }
+.katman.acik figure img { transform: none; }
+.k-kapa { position: absolute; top: 24px; left: max(24px, calc((100vw - 1240px) / 2)); background: none; border: 0; color: inherit; font: 500 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; padding: 18px 0; }
+
+/* giriş */
+.giris { position: relative; height: 100vh; height: 100svh; min-height: 620px; color: #fff; overflow: hidden; display: grid; align-items: end; }
+.giris > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: yakin 22s ease-out both; }
+@keyframes yakin { from { transform: scale(1.12); } to { transform: scale(1); } }
+.giris::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 26, 19, .55) 0%, rgba(20, 26, 19, 0) 30%, rgba(20, 26, 19, 0) 45%, rgba(20, 26, 19, .7) 100%); }
+.g-ic { position: relative; z-index: 1; padding-bottom: 48px; }
+.giris h1 { font-size: clamp(52px, 8vw, 128px); text-transform: uppercase; letter-spacing: .02em; line-height: .92; }
+.giris h1 em { font-style: italic; text-transform: none; letter-spacing: 0; color: #f0d2b2; }
+.giris .lead { max-width: 460px; font-size: 17px; color: rgba(255, 255, 255, .86); margin: 22px 0 36px; }
+.cubuk { display: grid; grid-template-columns: 1fr 1fr .7fr auto; max-width: 720px; background: rgba(255, 252, 246, .96); color: var(--ink); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); }
+.cubuk label { display: grid; gap: 2px; padding: 12px 18px; border-right: 1px solid var(--hair); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+.cubuk input, .cubuk select { border: 0; background: none; font: 500 15px var(--sans); color: var(--ink); padding: 2px 0; min-width: 0; }
+.kaydir { position: absolute; z-index: 1; right: max(24px, calc((100vw - 1240px) / 2)); bottom: 56px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; writing-mode: vertical-rl; color: rgba(255, 255, 255, .8); text-decoration: none; }
+.kaydir::after { content: ""; display: inline-block; width: 1px; height: 56px; margin-top: 14px; background: currentColor; animation: in 2.4s ease-in-out infinite; transform-origin: top; }
+@keyframes in { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+/* duyuru */
+.duyuru { position: fixed; z-index: 55; left: 24px; bottom: 24px; width: min(360px, calc(100vw - 48px)); background: var(--kagit); box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .4); display: grid; grid-template-columns: 110px 1fr; transform: translateY(20px); opacity: 0; visibility: hidden; transition: .5s var(--ease); }
+.duyuru.gor { transform: none; opacity: 1; visibility: visible; }
+.duyuru.gor.formda { transform: translateY(20px); opacity: 0; visibility: hidden; }
+.duyuru img { width: 100%; height: 100%; object-fit: cover; }
+.duyuru div { padding: 16px 40px 16px 16px; font-size: 14px; line-height: 1.45; }
+.duyuru b { display: block; font: 500 21px/1.1 var(--serif); margin-bottom: 6px; }
+.duyuru a { display: inline-block; margin-top: 8px; }
+.duyuru button { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; background: none; cursor: pointer; font-size: 16px; color: var(--ink2); }
+
+section { padding: 130px 0; }
+.bas { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 56px; }
+.bas h2, h2.b { font-size: clamp(42px, 5vw, 76px); max-width: 720px; }
+.bas p { color: var(--ink2); max-width: 400px; margin: 0; }
+
+/* hikâye */
+.hikaye .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.hikaye blockquote { margin: 0; font: 400 clamp(30px, 3.2vw, 46px)/1.15 var(--serif); font-style: italic; color: var(--defne); }
+.hikaye cite { display: block; margin-top: 22px; font: 500 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink2); font-style: normal; }
+.hikaye .foto { position: relative; } .hikaye .foto img { aspect-ratio: 4 / 5; object-fit: cover; width: 78%; }
+.hikaye .foto img + img { position: absolute; right: 0; bottom: -60px; width: 46%; aspect-ratio: 3 / 4; border: 10px solid var(--kum); }
+.hikaye p { color: var(--ink2); max-width: 480px; }
+
+/* odalar: derinlikli kaydırma */
+.odalar { background: var(--defne); color: #efe9dc; overflow: hidden; }
+.odalar .bas p { color: #c2c8b2; }
+.odalar .ust-y { color: #e2b98f; }
+.sahne { perspective: 1400px; }
+.serit { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px max(24px, calc((100vw - 1240px) / 2)) 30px; scrollbar-width: none; transform-style: preserve-3d; }
+.serit::-webkit-scrollbar { display: none; }
+.kart { flex: 0 0 min(440px, 78vw); scroll-snap-align: center; transform-style: preserve-3d; transition: transform .2s linear, opacity .2s linear; will-change: transform; }
+.kart button { all: unset; display: block; cursor: pointer; width: 100%; }
+.kart button:focus-visible { outline: 2px solid #e2b98f; outline-offset: 6px; }
+.kart figure { margin: 0; overflow: hidden; aspect-ratio: 4 / 5; }
+.kart img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.kart button:hover img { transform: scale(1.05); }
+.kart h3 { font-size: 34px; margin-top: 20px; }
+.kart p { margin: 4px 0 0; color: #c2c8b2; font-size: 14px; }
+.kart .bakin { display: inline-block; margin-top: 14px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid currentColor; }
+.oklar { display: flex; gap: 10px; }
+.oklar button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(239, 233, 220, .4); background: none; color: inherit; font-size: 20px; cursor: pointer; transition: background .2s, color .2s; }
+.oklar button:hover { background: #efe9dc; color: var(--defne); }
+
+/* oda penceresi */
+dialog { border: 0; padding: 0; max-width: min(1000px, calc(100vw - 32px)); width: 100%; background: var(--kagit); color: var(--ink); box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .6); }
+dialog::backdrop { background: rgba(20, 26, 19, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+dialog[open] { animation: ac .45s var(--ease); } @keyframes ac { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.od { display: grid; grid-template-columns: 1.1fr 1fr; }
+.od img { width: 100%; height: 100%; object-fit: cover; min-height: 420px; }
+.od-t { padding: 44px 40px; }
+.od-t h3 { font-size: 44px; } .od-m { color: var(--ink2); font-size: 14px; margin: 8px 0 20px; }
+.od-t ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 8px; }
+.od-t li::before { content: ""; display: inline-block; width: 16px; height: 1px; background: var(--bronz); vertical-align: middle; margin-right: 12px; }
+.kapa { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; background: var(--kagit); cursor: pointer; font-size: 18px; z-index: 1; }
+
+/* deneyimler: dönüşümlü büyük görsel */
+.dny { display: grid; gap: 120px; }
+.dn { display: grid; grid-template-columns: 1.15fr 1fr; gap: 80px; align-items: center; }
+.dn:nth-child(even) .dn-g { order: 2; }
+.dn-g { overflow: hidden; aspect-ratio: 5 / 4; }
+.dn-g img { width: 100%; height: 100%; object-fit: cover; }
+.dn h3 { font-size: clamp(38px, 4vw, 58px); margin-bottom: 18px; }
+.dn p { color: var(--ink2); max-width: 440px; margin: 0 0 18px; }
+.dn dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; margin: 0 0 26px; font-size: 14px; }
+.dn dt { color: var(--ink2); } .dn dd { margin: 0; font-weight: 500; }
+
+/* galeri */
+.galeri { columns: 3 280px; column-gap: 16px; }
+.galeri button { all: unset; display: block; margin-bottom: 16px; cursor: zoom-in; overflow: hidden; break-inside: avoid; }
+.galeri button:focus-visible { outline: 2px solid var(--bronz); outline-offset: 3px; }
+.galeri img { width: 100%; transition: transform 1s var(--ease), filter .4s; }
+.galeri button:hover img { transform: scale(1.04); }
+#lb { background: transparent; box-shadow: none; max-width: min(1200px, calc(100vw - 32px)); }
+#lb img { max-height: 86vh; width: auto; margin: auto; }
+#lb .kapa { background: rgba(255, 255, 255, .9); }
+html:has(dialog[open]) { overflow: hidden; }
+#lb .lb-ok { position: absolute; top: 50%; translate: 0 -50%; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); color: var(--ink); font-size: 20px; cursor: pointer; z-index: 1; }
+#lb .lb-ok:hover { background: #fff; } #lb [data-yon="-1"] { left: 10px; } #lb [data-yon="1"] { right: 10px; }
+#lb .lb-say { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; padding: 4px 12px; background: rgba(20, 26, 19, .6); color: #f5f0e7; font-size: 12px; letter-spacing: .1em; }
+
+/* sss */
+.sss .wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; }
+details { border-top: 1px solid var(--hair); } details:last-child { border-bottom: 1px solid var(--hair); }
+summary { list-style: none; cursor: pointer; padding: 22px 0; display: flex; justify-content: space-between; gap: 20px; font: 400 24px/1.25 var(--serif); }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 300 26px var(--sans); color: var(--bronz); transition: transform .3s; } details[open] summary::after { transform: rotate(45deg); }
+details p { margin: 0 0 22px; color: var(--ink2); max-width: 620px; }
+
+/* konum */
+.konum { background: var(--kagit); }
+.konum .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.harita { aspect-ratio: 1; background: #ebe5d8; }
+.harita svg { width: 100%; height: 100%; display: block; }
+.mesafe { list-style: none; padding: 0; margin: 30px 0 0; }
+.mesafe li { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+
+/* rezervasyon */
+.rez { background: var(--defne); color: #efe9dc; }
+.rez .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; }
+.rez .ust-y { color: #e2b98f; } .rez p { color: #c2c8b2; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+.alan { display: grid; gap: 6px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #b9bfa9; }
+.alan.tam { grid-column: 1 / -1; }
+.alan input, .alan select, .alan textarea { font: 400 16px var(--sans); letter-spacing: 0; text-transform: none; color: #fff; background: transparent; border: 0; border-bottom: 1px solid rgba(239, 233, 220, .35); padding: 8px 0; border-radius: 0; }
+.alan select option { color: var(--ink); }
+.alan input:focus, .alan select:focus, .alan textarea:focus { outline: 0; border-bottom-color: #e2b98f; }
+.alan [aria-invalid="true"] { border-bottom-color: #f0a58a; }
+.rez .btn { background: #efe9dc; color: var(--defne); justify-self: start; } .rez .btn:hover { background: #e2b98f; }
+.durum { grid-column: 1 / -1; margin: 0; min-height: 1.6em; font-size: 14px; color: #fff; }
+
+/* instagram + alt bilgi */
+.insta { display: grid; grid-template-columns: repeat(6, 1fr); }
+.insta a { position: relative; aspect-ratio: 1; overflow: hidden; }
+.insta img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.insta a:hover img { transform: scale(1.06); }
+.insta-b { text-align: center; padding: 70px 0 34px; }
+.insta-b a { font: 400 30px var(--serif); text-decoration: none; color: var(--defne); }
+footer { background: var(--ink); color: #c9c6b9; font-size: 14px; padding: 70px 0 34px; }
+footer .wrap { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px; }
+footer h3 { font: 500 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #fff; margin-bottom: 14px; }
+footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+footer a { text-decoration: none; } footer a:hover { color: #fff; }
+footer .logo { align-items: flex-start; color: #fff; } footer .logo b { margin-right: 0; }
+.telif { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 22px; margin-top: 30px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 13px; }
+
+/* paralaks: çerçevenin içindeki görsel sayfadan yavaş kayar, derinlik verir */
+.js .px { overflow: hidden; }
+.js .px > img { scale: var(--pxs, 1.28); will-change: translate; }
+.js .px-el { will-change: translate; }
+
+/* yüzen rezervasyon düğmesi (masaüstü ve telefon) */
+.yuzen { display: inline-flex; align-items: center; gap: 12px; position: fixed; z-index: 45; right: max(32px, calc((100vw - 1240px) / 2)); bottom: 32px; height: 62px; padding: 0 28px 0 22px; border-radius: 999px; background: var(--defne); color: #fff; text-decoration: none; font: 500 14px var(--sans); letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 18px 36px -12px rgba(20, 26, 19, .6), 0 0 0 1px rgba(255, 255, 255, .08) inset; transform: translateY(24px) scale(.9); opacity: 0; visibility: hidden; transition: transform .45s var(--ease), opacity .35s, visibility 0s .45s, background .25s; }
+.yuzen.gor { transform: none; opacity: 1; visibility: visible; transition: transform .45s var(--ease), opacity .35s, background .25s; }
+.yuzen.gor:hover { background: var(--bronz); transform: translateY(-3px); }
+.yuzen:active { background: var(--bronz); }
+.yuzen svg { width: 22px; height: 22px; flex: none; }
+.yuzen::before { content: ""; position: absolute; inset: 0; border-radius: inherit; animation: nabiz 2.8s ease-out infinite; pointer-events: none; }
+@keyframes nabiz { 0% { box-shadow: 0 0 0 0 rgba(184, 116, 63, .5); } 70%, 100% { box-shadow: 0 0 0 14px rgba(184, 116, 63, 0); } }
+
+/* beliriş */
+.js .rv { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.js .rv.gor { opacity: 1; transform: none; }
+
+@media (max-width: 1000px) {
+  .hikaye .wrap, .sss .wrap, .konum .wrap, .rez .wrap, .dn { grid-template-columns: 1fr; gap: 48px; }
+  .dn:nth-child(even) .dn-g { order: 0; } .dny { gap: 80px; }
+  .od { grid-template-columns: 1fr; } .od img { min-height: 0; aspect-ratio: 16 / 10; }
+  .katman { grid-template-columns: 1fr; } .katman figure { display: none; }
+  footer .wrap { grid-template-columns: 1fr 1fr; }
+  .bas { flex-direction: column; align-items: start; }
+  section { padding: 90px 0; }
+  .insta { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 700px) {
+  .ust .btn, .menu-ac span { display: none; }
+  .ust .wrap { height: 70px; }
+  .cubuk { grid-template-columns: 1fr 1fr; } .cubuk label:nth-child(2) { border-right: 0; } .cubuk label:nth-child(3) { grid-column: 1 / -1; border-top: 1px solid var(--hair); border-right: 0; } .cubuk .btn { grid-column: 1 / -1; }
+  .kaydir { display: none; }
+  .form { grid-template-columns: 1fr; } .alan { grid-column: 1 / -1; }
+  .ornek .wrap { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 12px; }
+  .hikaye .foto img + img { bottom: -30px; }
+  .yuzen { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); height: 56px; padding: 0 22px 0 18px; font-size: 13px; }
+  .yuzen svg { width: 20px; height: 20px; }
+  .duyuru { bottom: calc(86px + env(safe-area-inset-bottom)); left: 16px; width: calc(100vw - 32px); }
+}
+/* kasma önlemi: telefonda kayan içeriğin üstündeki üst çubukta bulanıklık yerine opak zemin */
+@media (max-width: 760px) { .ust.kay { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(245, 240, 231, .98); } }
+</style>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "WebPage", "name": "Örnek otel sitesi tasarımı · Defne Koy", "creator": { "@type": "Person", "name": "Mehmet Açıkgöz" } }
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="lg-ark" d="M10 54V30a22 22 0 0 1 44 0v24" stroke-width="2.4"/><path class="lg-ark" d="M6 54h52" stroke-width="2.4"/>
+    <circle class="lg-gun" cx="32" cy="40" r="6" stroke="none"/><path class="lg-cizgi" d="M18 46c6-2 10-2 14 0s8 2 14 0" stroke-width="1.6"/>
+    <path class="lg-dal" d="M32 34V14" stroke-width="1.6"/>
+    <path class="lg-yap" stroke="none" d="M32 18c-5-1-7-4-7-7 4 0 7 3 7 7zM32 24c5-1 7-4 7-7-4 0-7 3-7 7zM32 29c-4-.5-6-3-6-5.5 3.5 0 6 2.5 6 5.5z"/>
+  </symbol>
+</svg>
+
+<div class="ornek" role="note">
+  <div class="wrap"><span><b>Kurgusal örnek tasarım.</b> Bu site Mehmet Açıkgöz tarafından yalnızca örnek amaçla hazırlanmıştır. “Defne Koy Otel” gerçek değildir; hiçbir şirket, işletme veya kişiyle bağlantısı yoktur. Fotoğraflar: Unsplash.</span><a href="../ornekler.html">← Tasarımlarıma dön</a></div>
+</div>
+
+<header class="ust" id="ust">
+  <div class="wrap">
+    <button class="menu-ac" type="button" aria-expanded="false" aria-controls="katman"><i aria-hidden="true"></i><span>Menü</span></button>
+    <a class="logo" href="#icerik" aria-label="Defne Koy Otel, başa dön"><svg aria-hidden="true"><use href="#logo"/></svg><b>Defne Koy</b></a>
+    <a class="btn" href="#rezervasyon">Rezervasyon</a>
+  </div>
+</header>
+
+<div class="katman" id="katman" role="dialog" aria-modal="true" aria-label="Menü">
+  <button class="k-kapa" type="button">✕ Kapat</button>
+  <nav aria-label="Ana menü">
+    <ul>
+      <li><a href="#odalar">Odalar</a></li>
+      <li><a href="#restoran">Restoran</a></li>
+      <li><a href="#spa">Spa</a></li>
+      <li><a href="#etkinlik">Etkinlik ve düğün</a></li>
+      <li><a href="#transfer">Tekne ve transfer</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#konum">Konum</a></li>
+    </ul>
+    <div class="alt"><a href="tel:+900000000000">+90 000 000 00 00</a><a href="#rezervasyon">Rezervasyon talebi</a><a href="#sss">Sık sorulanlar</a></div>
+  </nav>
+  <figure><img src="img/otel/koy.webp" alt="" width="960" height="1200" loading="lazy" decoding="async"></figure>
+</div>
+
+<main id="icerik">
+  <div class="giris">
+    <img src="img/otel/giris.webp" alt="Alacakaranlıkta denize bakan sonsuzluk havuzu ve teras" width="1920" height="1280" fetchpriority="high">
+    <div class="g-ic wrap">
+      <p class="ust-y" style="color:#f0d2b2">Ege kıyısında butik otel · 18 oda</p>
+      <h1>Denize<br><em>yavaşça</em> uyanın.</h1>
+      <p class="lead">Taş duvarlar, defne ağaçları ve günbatımında yanan bir havuz. Kalabalıktan uzak, koyun en sakin köşesinde.</p>
+      <form class="cubuk" id="cubuk" aria-label="Hızlı müsaitlik sorgusu">
+        <label>Giriş<input type="date" name="giris" id="qGiris"></label>
+        <label>Çıkış<input type="date" name="cikis" id="qCikis"></label>
+        <label>Kişi<select name="kisi" id="qKisi"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <button class="btn" type="submit">Müsaitlik sor</button>
+      </form>
+    </div>
+    <a class="kaydir" href="#hikaye">Keşfet</a>
+  </div>
+
+  <section class="hikaye" id="hikaye" aria-labelledby="hikaye-h">
+    <div class="wrap">
+      <div class="rv">
+        <p class="ust-y">Hikâyemiz</p>
+        <h2 class="b sr" id="hikaye-h">Hikâyemiz</h2>
+        <blockquote>“Buraya gelen misafir önce saati unutur, sonra telefonunu. Biz yalnızca denizi ve kahvaltıyı hatırlatırız.”<cite>Defne Koy’un kurucusu</cite></blockquote>
+        <p>1970’lerden kalma bir taş ev, üç kuşak boyunca büyüyerek on sekiz odalı bir otele dönüştü. Mutfakta komşu köylerin ürünleri, odalarda yerel ustaların işi var.</p>
+        <a class="lnk" href="#odalar">Odaları görün</a>
+      </div>
+      <div class="foto rv">
+        <img src="img/otel/begonvil.webp" alt="Begonvillerle çevrili mavi ahşap pencere" width="800" height="1200" loading="lazy" decoding="async">
+        <img src="img/otel/balkon.webp" alt="Denize bakan, mavi şezlonglu güneşli balkon" width="960" height="1200" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section class="odalar" id="odalar" aria-labelledby="odalar-h">
+    <div class="wrap bas">
+      <div><p class="ust-y">Konaklama</p><h2 id="odalar-h">Her odadan başka bir manzara.</h2></div>
+      <div class="oklar"><button type="button" data-yon="-1" aria-label="Önceki oda">←</button><button type="button" data-yon="1" aria-label="Sonraki oda">→</button></div>
+    </div>
+    <div class="sahne"><div class="serit" id="serit">
+      <article class="kart"><button type="button" data-oda="0"><figure><img src="img/otel/oda-deniz.webp" alt="Deniz manzaralı, iki yataklı aydınlık oda" width="1200" height="800" loading="lazy" decoding="async"></figure><h3>Deniz manzaralı oda</h3><p>24 m² · 2 kişi · balkon</p><span class="bakin">Odayı incele</span></button></article>
+      <article class="kart"><button type="button" data-oda="1"><figure><img src="img/otel/oda-suit.webp" alt="Ahşap dalgalı yatak başlığı olan geniş süit" width="1200" height="800" loading="lazy" decoding="async"></figure><h3>Defne süit</h3><p>40 m² · 3 kişi · oturma alanı</p><span class="bakin">Odayı incele</span></button></article>
+      <article class="kart"><button type="button" data-oda="2"><figure><img src="img/otel/balkon.webp" alt="Denize bakan teraslı oda balkonu" width="960" height="1200" loading="lazy" decoding="async"></figure><h3>Teraslı oda</h3><p>30 m² · 2 kişi · özel teras</p><span class="bakin">Odayı incele</span></button></article>
+      <article class="kart"><button type="button" data-oda="3"><figure><img src="img/otel/begonvil.webp" alt="Begonvilli pencereli bahçe odası" width="800" height="1200" loading="lazy" decoding="async"></figure><h3>Bahçe odası</h3><p>26 m² · 2 kişi · zeytinliğe bakar</p><span class="bakin">Odayı incele</span></button></article>
+    </div></div>
+  </section>
+
+  <section id="deneyim" aria-label="Otelde deneyimler">
+    <div class="wrap dny">
+      <article class="dn" id="restoran">
+        <div class="dn-g"><img src="img/otel/restoran.webp" alt="Günbatımında mumla aydınlanan teras masası" width="675" height="1200" loading="lazy" decoding="async"></div>
+        <div class="rv"><p class="ust-y">Restoran</p><h3>Defne Mutfak</h3><p>Sabah bahçede Ege kahvaltısı, akşam terasta mevsimin balığı ve zeytinyağlılar. Menü her hafta komşu köylerin ürünlerine göre değişir.</p>
+          <dl><dt>Kahvaltı</dt><dd>08.00–11.00</dd><dt>Akşam</dt><dd>19.00–23.00 · rezervasyonla</dd></dl><a class="lnk" href="#rezervasyon">Masa ayırtın</a></div>
+      </article>
+      <article class="dn" id="spa">
+        <div class="dn-g"><img src="img/otel/spa.webp" alt="Sıcak taş masajı ve beyaz orkideler" width="1200" height="800" loading="lazy" decoding="async"></div>
+        <div class="rv"><p class="ust-y">Spa</p><h3>Taş ve tuz</h3><p>Sıcak taş masajı, defne yağıyla aromaterapi ve deniz tuzu peelingi. İki bakım odası ve havuza açılan dinlenme alanı.</p>
+          <dl><dt>Açık</dt><dd>10.00–20.00</dd><dt>Randevu</dt><dd>Resepsiyondan ya da formdan</dd></dl><a class="lnk" href="#rezervasyon">Bakım sorun</a></div>
+      </article>
+      <article class="dn" id="etkinlik">
+        <div class="dn-g"><img src="img/otel/dugun.webp" alt="Kumsalda çiçeklerle süslenmiş nikâh alanı" width="800" height="1200" loading="lazy" decoding="async"></div>
+        <div class="rv"><p class="ust-y">Etkinlik ve düğün</p><h3>Koyda bir gün</h3><p>120 kişiye kadar kumsal nikâhı, prova yemeği ve özel kutlamalar. Otelin tamamını kendi davetiniz için kapatabilirsiniz.</p>
+          <dl><dt>Kapasite</dt><dd>120 kişi</dd><dt>Sezon</dt><dd>Mayıs–Ekim</dd></dl><a class="lnk" href="#rezervasyon">Teklif isteyin</a></div>
+      </article>
+      <article class="dn" id="transfer">
+        <div class="dn-g"><img src="img/otel/tekne.webp" alt="Berrak koyda demirli küçük tekneler" width="759" height="1200" loading="lazy" decoding="async"></div>
+        <div class="rv"><p class="ust-y">Tekne ve transfer</p><h3>Denizden gelin</h3><p>Havalimanından özel araç, kasabadan otelin teknesiyle transfer. Gün boyu koy turu için tekneyi ayırtabilirsiniz.</p>
+          <dl><dt>Havalimanı</dt><dd>45 dk · özel araç</dd><dt>Koy turu</dt><dd>Tam ya da yarım gün</dd></dl><a class="lnk" href="#rezervasyon">Transfer ayarlayın</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="galeri" aria-labelledby="galeri-h" style="padding-top:40px">
+    <div class="wrap">
+      <div class="bas"><div><p class="ust-y">Galeri</p><h2 id="galeri-h">Günün her saati.</h2></div><p>Gerçek sitede bu alana otelin kendi fotoğrafları gelir.</p></div>
+      <div class="galeri" id="galeriL">
+        <button type="button"><img src="img/otel/havuz.webp" alt="Kayalık kıyıda denize bakan havuz" width="800" height="1200" loading="lazy" decoding="async"></button>
+        <button type="button"><img src="img/otel/oda-suit.webp" alt="Süit yatak odası" width="1200" height="800" loading="lazy" decoding="async"></button>
+        <button type="button"><img src="img/otel/kahvalti.webp" alt="Bahçede kahve ve meyveli kahvaltı tabağı" width="900" height="1200" loading="lazy" decoding="async"></button>
+        <button type="button"><img src="img/otel/koy.webp" alt="Yamaçtaki taş evler ve iskele" width="960" height="1200" loading="lazy" decoding="async"></button>
+        <button type="button"><img src="img/otel/giris.webp" alt="Akşam ışığında sonsuzluk havuzu" width="1920" height="1280" loading="lazy" decoding="async"></button>
+        <button type="button"><img src="img/otel/tekne.webp" alt="Koyda tekneler" width="759" height="1200" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="konum" id="konum" aria-labelledby="konum-h">
+    <div class="wrap">
+      <div class="harita rv" aria-hidden="true">
+        <svg viewBox="0 0 400 400"><rect width="400" height="400" fill="#ebe5d8"/><path d="M0 250 C 80 220 120 290 190 260 S 300 200 400 230 V400 H0z" fill="#cfd8c6"/><path d="M0 250 C 80 220 120 290 190 260 S 300 200 400 230" fill="none" stroke="#2f3b2c" stroke-opacity=".3"/><path d="M40 60 C 120 120 160 140 210 210" fill="none" stroke="#2f3b2c" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/><path d="M300 40 C 280 120 250 170 215 212" fill="none" stroke="#2f3b2c" stroke-opacity=".2" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M214 228 C 240 300 300 330 380 350" fill="none" stroke="#b8743f" stroke-width="2" stroke-dasharray="6 6"/><circle cx="214" cy="214" r="34" fill="#b8743f" opacity=".14"/><circle cx="214" cy="214" r="8" fill="#b8743f"/><text x="232" y="206" font-family="Cormorant Garamond, Georgia, serif" font-size="24" fill="#2f3b2c">Defne Koy</text><text x="300" y="372" font-family="Inter, sans-serif" font-size="11" fill="#2f3b2c" opacity=".6">tekne ile kasaba</text></svg>
+      </div>
+      <div class="rv">
+        <p class="ust-y">Konum ve ulaşım</p><h2 class="b" id="konum-h">Koyun en sakin köşesinde.</h2>
+        <ul class="mesafe"><li><span>Plaj ve iskele</span><b>2 dk yürüme</b></li><li><span>Kasaba merkezi</span><b>15 dk tekneyle</b></li><li><span>Havalimanı</span><b>45 dk araçla</b></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sss" id="sss" aria-labelledby="sss-h">
+    <div class="wrap">
+      <div><p class="ust-y">Sık sorulanlar</p><h2 class="b" id="sss-h">Gelmeden önce.</h2></div>
+      <div>
+        <details><summary>Giriş ve çıkış saatleri nedir?</summary><p>Giriş 14.00’ten, çıkış 11.00’e kadar. Müsaitliğe göre erken giriş ve geç çıkış ayarlanabilir.</p></details>
+        <details><summary>Evcil hayvan kabul ediyor musunuz?</summary><p>Bahçe odalarında 10 kg’a kadar evcil dostlarınızı ağırlıyoruz; lütfen rezervasyonda belirtin.</p></details>
+        <details><summary>İptal koşulları nelerdir?</summary><p>Girişten 14 gün öncesine kadar ücretsiz iptal. Daha sonraki iptallerde ilk gece ücretlendirilir.</p></details>
+        <details><summary>Çocuklar için uygun mu?</summary><p>Teraslı ve bahçe odaları ailelere uygundur; 6 yaş altı çocuklar ücretsiz konaklar.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="rez" id="rezervasyon" aria-labelledby="rez-h">
+    <div class="wrap">
+      <div><p class="ust-y">Rezervasyon talebi</p><h2 class="b" id="rez-h">Tarihinizi yazın, size dönelim.</h2><p>Ödeme alınmaz; müsaitlik ve fiyatı aynı gün içinde bildiririz.</p></div>
+      <form class="form" id="rezForm" novalidate>
+        <label class="alan">Giriş tarihi<input type="date" name="giris" id="fGiris" required></label>
+        <label class="alan">Çıkış tarihi<input type="date" name="cikis" id="fCikis" required></label>
+        <label class="alan">Kişi sayısı<select name="kisi" id="fKisi"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <label class="alan">Oda<select name="oda" id="fOda"><option>Fark etmez</option><option>Deniz manzaralı oda</option><option>Defne süit</option><option>Teraslı oda</option><option>Bahçe odası</option></select></label>
+        <label class="alan">Adınız<input name="ad" autocomplete="name" required></label>
+        <label class="alan">Telefon ya da e-posta<input name="iletisim" autocomplete="tel" required></label>
+        <label class="alan tam">Notunuz<textarea name="not" rows="3"></textarea></label>
+        <button class="btn" type="submit">Talep gönder</button>
+        <p class="durum" id="durum" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="insta-b"><p class="ust-y">Instagram</p><a href="#" aria-label="Defne Koy Instagram (örnek)">@defnekoy</a></div>
+  <div class="insta" aria-label="Instagram paylaşımları (örnek)">
+    <a href="#galeri"><img src="img/otel/kahvalti.webp" alt="Kahvaltı" width="900" height="1200" loading="lazy" decoding="async"></a>
+    <a href="#galeri"><img src="img/otel/havuz.webp" alt="Havuz" width="800" height="1200" loading="lazy" decoding="async"></a>
+    <a href="#galeri"><img src="img/otel/begonvil.webp" alt="Begonviller" width="800" height="1200" loading="lazy" decoding="async"></a>
+    <a href="#galeri"><img src="img/otel/tekne.webp" alt="Tekneler" width="759" height="1200" loading="lazy" decoding="async"></a>
+    <a href="#galeri"><img src="img/otel/restoran.webp" alt="Akşam terası" width="675" height="1200" loading="lazy" decoding="async"></a>
+    <a href="#galeri"><img src="img/otel/koy.webp" alt="Koy" width="960" height="1200" loading="lazy" decoding="async"></a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#icerik"><svg aria-hidden="true" style="color:#efe9dc"><use href="#logo"/></svg><b>Defne Koy</b></a><p style="margin:16px 0 0;max-width:260px">Ege kıyısında 18 odalı butik otel. Mayıs–Ekim arası açık.</p></div>
+    <div><h3>Otel</h3><ul><li><a href="#odalar">Odalar</a></li><li><a href="#restoran">Restoran</a></li><li><a href="#spa">Spa</a></li><li><a href="#etkinlik">Etkinlik</a></li></ul></div>
+    <div><h3>Bilgi</h3><ul><li><a href="#konum">Konum ve ulaşım</a></li><li><a href="#sss">Sık sorulanlar</a></li><li><a href="#rezervasyon">Rezervasyon</a></li></ul></div>
+    <div><h3>İletişim</h3><ul><li><a href="tel:+900000000000">+90 000 000 00 00</a></li><li>Örnek Koy, Ege</li></ul></div>
+    <div class="telif"><span>Bu site Mehmet Açıkgöz tarafından kurgusal olarak, yalnızca örnek amaçla hazırlanmıştır. Defne Koy Otel gerçek bir işletme değildir ve hiçbir şirket, işletme veya kişiyle bağlantısı yoktur. Adres, telefon, fiyat ve kampanyalar temsilîdir. Fotoğraflar Unsplash lisansıyla kullanılmıştır.</span><span>Tasarım ve kod: <a href="../index.html">Mehmet Açıkgöz</a></span></div>
+  </div>
+</footer>
+
+<div class="duyuru" id="duyuru" role="region" aria-label="Duyuru">
+  <img src="img/otel/havuz.webp" alt="" width="800" height="1200" loading="lazy" decoding="async">
+  <div><b>2027 sezonu açıldı</b>Erken rezervasyonda ilk geceye kahvaltılı spa bakımı bizden.<br><a class="lnk" href="#rezervasyon">Tarih sorun</a></div>
+  <button type="button" aria-label="Duyuruyu kapat">✕</button>
+</div>
+<a class="yuzen" id="yuzen" href="#rezervasyon" aria-label="Rezervasyon talebi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Rezervasyon</a>
+
+<dialog id="odaD" aria-labelledby="odaB">
+  <button class="kapa" type="button" aria-label="Kapat">✕</button>
+  <div class="od"><img id="odaG" src="" alt="" width="1200" height="800"><div class="od-t"><p class="ust-y" id="odaU"></p><h3 id="odaB"></h3><p class="od-m" id="odaM"></p><ul id="odaL"></ul><a class="btn" href="#rezervasyon" id="odaS">Bu odayı sor</a></div></div>
+</dialog>
+<dialog id="lb" aria-label="Fotoğraf"><button class="kapa" type="button" aria-label="Kapat">✕</button><button class="lb-ok" type="button" data-yon="-1" aria-label="Önceki fotoğraf">←</button><button class="lb-ok" type="button" data-yon="1" aria-label="Sonraki fotoğraf">→</button><img id="lbG" src="" alt=""><span class="lb-say" id="lbS" aria-live="polite"></span></dialog>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = false, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+
+  // üst menü: kayınca kâğıda döner
+  var ust = $('#ust'), ac = $('.menu-ac'), kt = $('#katman'), onceki = null;
+  var orn = $('.ornek'); function kay() { ust.classList.toggle('kay', scrollY > innerHeight * .6); ust.style.top = ust.classList.contains('kay') ? '' : Math.max(0, orn.offsetHeight - scrollY) + 'px'; }
+  addEventListener('scroll', kay, { passive: true }); addEventListener('resize', kay); kay();
+
+  // tam ekran menü
+  function menu(a) { kt.classList.toggle('acik', a); ac.setAttribute('aria-expanded', a); document.body.style.overflow = a ? 'hidden' : '';
+    if (a) { onceki = document.activeElement; setTimeout(function () { kt.querySelector('a').focus(); }, 50); } else if (onceki) onceki.focus(); }
+  ac.addEventListener('click', function () { menu(true); });
+  $('.k-kapa').addEventListener('click', function () { menu(false); });
+  kt.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && kt.classList.contains('acik')) menu(false); });
+
+  // tarihler
+  var bugun = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  [['qGiris', 'qCikis'], ['fGiris', 'fCikis']].forEach(function (p) { var g = document.getElementById(p[0]), c = document.getElementById(p[1]); g.min = c.min = bugun; g.addEventListener('change', function () { c.min = g.value || bugun; if (c.value && c.value <= g.value) c.value = ''; }); });
+  $('#cubuk').addEventListener('submit', function (e) {
+    e.preventDefault(); ['Giris', 'Cikis', 'Kisi'].forEach(function (k) { document.getElementById('f' + k).value = document.getElementById('q' + k).value; });
+    $('#rezervasyon').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(function () { $('#rezForm [name=ad]').focus({ preventScroll: true }); }, reduce ? 0 : 700);
+  });
+
+  // odalar: kaydırırken ortadaki kart öne gelir, yandakiler derinliğe döner
+  var serit = $('#serit'), kartlar = $$('.kart');
+  function derinlik() { var o = innerWidth / 2;
+    kartlar.forEach(function (k) { var r = k.getBoundingClientRect(), d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - o) / (innerWidth * .6)));
+      k.style.transform = reduce ? '' : 'rotateY(' + (-d * 16).toFixed(2) + 'deg) translateZ(' + (-Math.abs(d) * 120).toFixed(1) + 'px)'; k.style.opacity = (1 - Math.abs(d) * .35).toFixed(3); }); }
+  serit.addEventListener('scroll', function () { requestAnimationFrame(derinlik); }, { passive: true }); addEventListener('resize', derinlik); derinlik();
+  $$('.oklar button').forEach(function (b) { b.addEventListener('click', function () { serit.scrollBy({ left: +b.dataset.yon * (kartlar[0].offsetWidth + 28), behavior: reduce ? 'auto' : 'smooth' }); }); });
+
+  // oda penceresi
+  var ODA = [
+    { u: 'Deniz katı', b: 'Deniz manzaralı oda', m: '24 m² · 2 kişi · balkon', g: 'img/otel/oda-deniz.webp', l: ['Tam deniz manzarası', 'İki tek ya da çift kişilik yatak', 'Balkonda kahvaltı servisi', 'Klima, minibar, kahve makinesi'] },
+    { u: 'Süit', b: 'Defne süit', m: '40 m² · 3 kişi · oturma alanı', g: 'img/otel/oda-suit.webp', l: ['Ahşap el işi yatak başlığı', 'Ayrı oturma alanı', 'Yağmur duşu ve küvet', 'Spa bakımı dahil seçeneği'] },
+    { u: 'Teras katı', b: 'Teraslı oda', m: '30 m² · 2 kişi · özel teras', g: 'img/otel/balkon.webp', l: ['Şezlonglu özel teras', 'Günbatımı manzarası', 'Açık hava duşu', 'Sessiz kat'] },
+    { u: 'Bahçe katı', b: 'Bahçe odası', m: '26 m² · 2 kişi · zeytinliğe bakar', g: 'img/otel/begonvil.webp', l: ['Begonvilli küçük bahçe', 'Evcil hayvan dostu', 'Havuza yakın', 'Ailelere uygun'] }
+  ];
+  var odaD = $('#odaD');
+  $$('[data-oda]').forEach(function (b) { b.addEventListener('click', function () { var o = ODA[+b.dataset.oda];
+    $('#odaU').textContent = o.u; $('#odaB').textContent = o.b; $('#odaM').textContent = o.m; $('#odaG').src = o.g; $('#odaG').alt = o.b;
+    $('#odaL').innerHTML = o.l.map(function (x) { return '<li>' + x + '</li>'; }).join(''); $('#odaS').dataset.ad = o.b; odaD.showModal(); }); });
+  $('#odaS').addEventListener('click', function () { $('#fOda').value = this.dataset.ad; odaD.close(); });
+
+  // galeri büyütme
+  var lb = $('#lb');
+  var gfot = $$('#galeriL img'), gi = 0, dx = null;
+  function goster(n) { gi = (n + gfot.length) % gfot.length; $('#lbG').src = gfot[gi].src; $('#lbG').alt = gfot[gi].alt; $('#lbS').textContent = (gi + 1) + ' / ' + gfot.length; }
+  $$('#galeriL button').forEach(function (b, n) { b.addEventListener('click', function () { goster(n); lb.showModal(); }); });
+  $$('#lb .lb-ok').forEach(function (b) { b.addEventListener('click', function () { goster(gi + +b.dataset.yon); }); });
+  lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') goster(gi + 1); else if (e.key === 'ArrowLeft') goster(gi - 1); });
+  lb.addEventListener('touchstart', function (e) { dx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) { if (dx === null) return; var f = e.changedTouches[0].clientX - dx; dx = null; if (Math.abs(f) > 50) goster(gi + (f < 0 ? 1 : -1)); });
+  $$('dialog').forEach(function (d) { d.querySelector('.kapa').addEventListener('click', function () { d.close(); }); d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); });
+
+  // duyuru: bir kez, biraz kaydırınca
+  var dy = $('#duyuru'), gosterildi = false;
+  try { gosterildi = sessionStorage.getItem('dk-duyuru') === '1'; } catch (e) {}
+  if (!gosterildi) addEventListener('scroll', function f() { if (scrollY > innerHeight * .8) { dy.classList.add('gor'); removeEventListener('scroll', f); } }, { passive: true });
+  dy.querySelector('button').addEventListener('click', function () { dy.classList.remove('gor'); try { sessionStorage.setItem('dk-duyuru', '1'); } catch (e) {} });
+  dy.querySelector('a').addEventListener('click', function () { dy.classList.remove('gor'); });
+
+  // paralaks: görseller sayfadan yavaş kayar; giriş fotoğrafı ve hikâye katmanları ayrı hızlarda
+  var gImg = $('.giris > img'), gIc = $('.g-ic'), yz = $('#yuzen'), rezB = $('#rezervasyon'), PX = [], EL = [];
+  [['.dn-g', 1.34], ['.kart figure', 1.18], ['.galeri button', 1.22], ['.insta a', 1.3]].forEach(function (t) {
+    $$(t[0]).forEach(function (k) { k.classList.add('px'); k.style.setProperty('--pxs', t[1]); PX.push({ k: k, im: k.querySelector('img'), s: t[1] }); }); });
+  $$('.hikaye .foto img').forEach(function (im, i) { im.classList.add('px-el'); EL.push({ im: im, h: i ? 110 : 36 }); });
+  var bekliyor = false;
+  function kare() { bekliyor = false; var vh = innerHeight, y = scrollY;
+    if (!reduce) {
+      if (y < vh * 1.2) { gImg.style.translate = '0 ' + (y * .42).toFixed(1) + 'px'; gIc.style.translate = '0 ' + (y * .18).toFixed(1) + 'px'; gIc.style.opacity = Math.max(0, 1 - y / (vh * .75)).toFixed(3); }
+      PX.forEach(function (o) { var r = o.k.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
+        var p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));
+        o.im.style.translate = '0 ' + (-p * (o.s - 1) / 2 * r.height * .92).toFixed(1) + 'px'; });
+      EL.forEach(function (o) { var r = o.im.parentNode.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
+        var p = (r.top + r.height / 2 - vh / 2) / vh; o.im.style.translate = '0 ' + (p * o.h).toFixed(1) + 'px'; });
+    }
+    // yüzen düğme: girişi geçince görünür, rezervasyon formu ekrandayken saklanır
+    var rr = rezB.getBoundingClientRect(), formda = rr.top < vh * .85 && rr.bottom > 0; yz.classList.toggle('gor', y > vh * .7 && !formda);
+    // duyuru rezervasyon formunun alanlarını kapatmasın: form ekrandayken saklanır
+    dy.classList.toggle('formda', formda);
+  }
+  function iste() { if (!bekliyor) { bekliyor = true; requestAnimationFrame(kare); } }
+  addEventListener('scroll', iste, { passive: true }); addEventListener('resize', iste); addEventListener('load', iste); kare();
+
+  // form: örnek tasarımda gönderim yapılmaz
+  var form = $('#rezForm'), durum = $('#durum');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); var ilk = null;
+    $$('#rezForm [required]').forEach(function (el) { var bos = !el.value.trim(); el.setAttribute('aria-invalid', bos); if (bos && !ilk) ilk = el; });
+    if (ilk) { durum.textContent = 'Lütfen işaretli alanları doldurun.'; ilk.focus(); return; }
+    var fg = $('#fGiris'), fc = $('#fCikis');
+    if (fg.value < bugun) { fg.setAttribute('aria-invalid', true); durum.textContent = 'Giriş tarihi bugünden önce olamaz.'; fg.focus(); return; }
+    if (fc.value <= fg.value) { fc.setAttribute('aria-invalid', true); durum.textContent = 'Çıkış tarihi giriş tarihinden sonra olmalı.'; fc.focus(); return; }
+    durum.textContent = 'Bu bir örnek tasarım: talep gönderilmedi. Gerçek sitede otelin WhatsApp’ına ya da e-postasına düşer.';
+  });
+
+  // beliriş
+  var rv = $$('.rv');
+  if ('IntersectionObserver' in window && !reduce) { var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('gor'); io.unobserve(en.target); } }); }, { threshold: .15 }); rv.forEach(function (el) { io.observe(el); }); }
+  else rv.forEach(function (el) { el.classList.add('gor'); });
+})();
+</script>
+</body>
+</html>

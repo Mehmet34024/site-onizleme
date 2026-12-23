@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Defne Koy · kurgusal otel logosu: koy kemeri, batan güneş, defne dalı -->
+  <path d="M10 54V30a22 22 0 0 1 44 0v24" stroke="#2f3b2c" stroke-width="2.4"/>
+  <path d="M6 54h52" stroke="#2f3b2c" stroke-width="2.4"/>
+  <circle cx="32" cy="40" r="6" fill="#b8743f"/>
+  <path d="M18 46c6-2 10-2 14 0s8 2 14 0" stroke="#2f3b2c" stroke-width="1.6"/>
+  <path d="M32 34V14" stroke="#7b8a5a" stroke-width="1.6"/>
+  <path d="M32 18c-5-1-7-4-7-7 4 0 7 3 7 7zM32 24c5-1 7-4 7-7-4 0-7 3-7 7zM32 29c-4-.5-6-3-6-5.5 3.5 0 6 2.5 6 5.5z" fill="#7b8a5a"/>
+</svg>

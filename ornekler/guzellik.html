@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tül Güzellik · Örnek güzellik merkezi sitesi tasarımı</title>
+<meta name="description" content="Kurgusal örnek: güzellik merkezleri için web sitesi tasarımı. Kaydırdıkça açılan tül, yüz üzerinde cilt haritası, bakım menüsü ve randevu.">
+<!-- Örnek tasarım: kurgusal marka. Arama sonuçlarında gerçek işletme gibi görünmesin. -->
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#35142c">
+<link rel="icon" type="image/svg+xml" href="img/guzellik/logo.svg?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@300..600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --inci: #e6e5eb; --inci2: #d3d1da; --sedef: #f6f5f9; --murdum: #35142c; --murdum2: #55304a; --soluk: #6f5668;
+  --seftali: #f4a582; --cizgi: rgba(53,20,44,.18);
+  --bas: "Ysabeau", "Gill Sans", sans-serif; --sans: "Figtree", system-ui, sans-serif;
+  --ease: cubic-bezier(.23,1,.32,1); --kenar: clamp(20px, 4.4vw, 72px); --gen: 1440px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--inci); color: var(--murdum); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; font-variant-numeric: lining-nums; }
+img { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3 { font-family: var(--bas); font-weight: 400; letter-spacing: -.028em; line-height: 1; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--murdum); outline-offset: 3px; border-radius: 6px; }
+.kap { max-width: var(--gen); margin: 0 auto; padding-left: var(--kenar); padding-right: var(--kenar); }
+.skip { position: absolute; left: -9999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; padding: 8px 12px; }
+.ornek { position: relative; z-index: 50; background: var(--murdum); color: #cdb9c7; font-size: 12px; line-height: 1.45; }
+.ornek .kap { display: flex; gap: 16px; justify-content: space-between; align-items: center; padding-top: 7px; padding-bottom: 7px; }
+.ornek b { color: #fff; font-weight: 600; } .ornek a { color: #fff; white-space: nowrap; text-decoration: none; } .ornek a:hover { color: var(--seftali); }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--murdum); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; white-space: nowrap; transition: background .2s, scale .16s var(--ease); }
+.btn:hover { background: var(--murdum2); } .btn:active { scale: .97; }
+.btn.s { background: var(--seftali); color: var(--murdum); } .btn.s:hover { background: #ffbb9d; }
+.btn.i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--murdum); color: var(--murdum); } .btn.i:hover { background: rgba(53,20,44,.07); }
+.btn.var { background: var(--seftali); color: var(--murdum); box-shadow: none; }
+
+/* üst çubuk */
+.ust { position: sticky; top: 0; z-index: 40; height: 0; }
+.ust .kap { display: flex; align-items: center; gap: 30px; height: 78px; transition: height .3s var(--ease); }
+.ust::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 66px; background: rgba(230,229,235,.95); border-bottom: 1px solid var(--cizgi); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.ust.dolu::before { opacity: 1; } .ust.dolu .kap { height: 66px; }
+.ust .kap > * { position: relative; }
+.logo { display: block; color: var(--murdum); } .logo svg { display: block; height: 42px; width: auto; }
+.ust nav { display: flex; gap: 28px; margin-left: auto; font-size: 15.5px; font-weight: 500; }
+.ust nav a { text-decoration: none; } .ust nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+.ust .btn { height: 44px; padding: 0 20px; font-size: 15px; }
+
+/* ============ tül + cilt haritası ============ */
+.sahne { position: relative; height: 420vh; }
+.yapis { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #cbc7cd; }
+#portre { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; filter: blur(18px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%); mask-image: linear-gradient(90deg, transparent, #000 16%); }
+#tul { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.giris { position: absolute; left: 0; right: 0; bottom: clamp(40px, 11vh, 120px); pointer-events: none; }
+.giris .kap > * { pointer-events: auto; }
+.giris h1 { font-size: clamp(60px, 10.6vw, 178px); line-height: .86; letter-spacing: -.045em; font-weight: 350; }
+.giris p { max-width: 25em; margin: clamp(30px, 3.6vw, 62px) 0 28px; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; }
+.giris .dugme { display: flex; gap: 10px; flex-wrap: wrap; }
+.nokta { position: absolute; left: 0; top: 0; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; border: 0; background: none; opacity: 0; pointer-events: none; transition: opacity .35s; }
+.harita-acik .nokta { opacity: 1; pointer-events: auto; }
+.nokta i { position: absolute; inset: 15px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255,255,255,.35), 0 2px 10px rgba(53,20,44,.35); transition: background .2s, scale .25s var(--ease); }
+.nokta:hover i { scale: 1.2; }
+.nokta[aria-pressed=true] i { background: var(--seftali); scale: 1.25; box-shadow: 0 0 0 4px #fff, 0 2px 12px rgba(53,20,44,.45); }
+.nokta span { position: absolute; left: 44px; top: 50%; translate: 0 -50%; background: var(--sedef); padding: 3px 11px; border-radius: 99px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.nokta.sol span { left: auto; right: 44px; }
+.harita { position: absolute; left: var(--kenar); top: 50%; translate: 0 calc(-50% + 24px); width: min(410px, 33vw); opacity: 0; visibility: hidden; transition: opacity .4s, translate .6s var(--ease), visibility 0s .4s; }
+@media (min-width: 1440px) { .harita { left: calc((100vw - var(--gen)) / 2 + var(--kenar)); } }
+.harita-acik .harita { opacity: 1; visibility: visible; translate: 0 -50%; transition: opacity .4s, translate .6s var(--ease); }
+.harita h2 { font-size: clamp(34px, 3.4vw, 54px); }
+.harita .bilgi { margin-top: 24px; padding-top: 22px; border-top: 1.5px solid var(--murdum); }
+.harita .bilgi h3 { font-size: 27px; } .harita .bilgi p { margin: 10px 0 16px; }
+.olcu { display: flex; gap: 22px; font-weight: 600; margin-bottom: 18px; font-variant-numeric: lining-nums tabular-nums; }
+
+/* ============ bakımlar ============ */
+.bolum { padding-top: clamp(90px, 13vw, 190px); }
+.bolum > .kap > h2, .bas2 { font-size: clamp(46px, 7vw, 114px); line-height: .94; letter-spacing: -.04em; font-weight: 350; max-width: 11em; }
+.menu { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.82fr); gap: clamp(30px, 7vw, 120px); margin-top: clamp(30px, 5vw, 70px); }
+.menu .res { position: sticky; top: 96px; height: calc(100vh - 126px); height: calc(100svh - 126px); max-height: 860px; overflow: hidden; border-radius: 200px 200px 14px 14px; background: var(--inci2); }
+.menu .res img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 100% 0 0); transition: clip-path 0s .8s; z-index: 0; }
+.menu .res img.on { clip-path: inset(0 0 0 0); transition: clip-path .8s cubic-bezier(.65,0,.2,1); z-index: 2; }
+.menu .res img.eski { clip-path: inset(0 0 0 0); z-index: 1; }
+.menu li { min-height: 52vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; border-top: 1px solid var(--cizgi); padding: 34px 0; }
+.menu li:last-child { border-bottom: 1px solid var(--cizgi); }
+.menu li > .cer { display: none; }
+.menu h3 { font-size: clamp(40px, 4.9vw, 78px); }
+.menu p { max-width: 30em; margin: 16px 0 18px; }
+
+/* ============ derinlik: tuval fotoğrafın üstünde, çerçeve fareye göre hafifçe döner ============ */
+.derin { position: relative; }
+.derin > canvas, .res > canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; z-index: 3; pointer-events: none; }
+.egik { transform: perspective(1300px) rotateY(calc(var(--bx, 0) * -5deg)) rotateX(calc(var(--by, 0) * 3deg)); box-shadow: calc(var(--bx, 0) * 30px) calc(34px + var(--by, 0) * 16px) 64px -34px rgba(53,20,44,.62); }
+
+/* ============ lazer ============ */
+.lazer { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.92fr); gap: clamp(36px, 7vw, 120px); align-items: center; }
+.lazer .metin > p { max-width: 32em; margin: 26px 0 30px; }
+.lazer h3 { font-size: 26px; margin-bottom: 16px; }
+.lazer .sec button { background: rgba(53,20,44,.08); color: var(--murdum); display: flex; gap: 10px; align-items: center; }
+.lazer .sec button:hover { background: rgba(53,20,44,.15); }
+.lazer .sec button small { font-size: 14px; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; opacity: .8; }
+.lazer .sec button[aria-pressed=true] { background: var(--murdum); color: #fff; }
+.lazer .topl { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 26px 0 34px; padding-top: 22px; border-top: 1.5px solid var(--murdum); }
+.lazer .topl p { font: 400 30px/1.15 var(--bas); letter-spacing: -.02em; } .lazer .topl p span { display: block; font: 400 15px/1.5 var(--sans); letter-spacing: 0; color: var(--soluk); }
+.lazer dl div { display: grid; grid-template-columns: 9.5em 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--cizgi); }
+.lazer dt { font-weight: 600; }
+.lazer .gorsel { position: relative; padding: 0 0 clamp(70px, 9vw, 150px) clamp(20px, 5vw, 80px); }
+.lazer .g1 { aspect-ratio: 4/5; border-radius: 14px 240px 14px 14px; overflow: hidden; }
+.lazer .g2 { position: absolute; left: 0; bottom: 0; width: 46%; aspect-ratio: 4/5; border-radius: 14px 14px 14px 110px; overflow: hidden; z-index: 4; outline: 8px solid var(--inci); }
+.lazer .gorsel img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ============ ilk ziyaret ============ */
+.ziyaret { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); gap: clamp(30px, 7vw, 120px); align-items: end; }
+.ziyaret figure { aspect-ratio: 4/5; border-radius: 14px 14px 260px 14px; overflow: hidden; } .ziyaret figure img { width: 100%; height: 100%; object-fit: cover; }
+.ziyaret ol { margin-top: clamp(30px, 4vw, 60px); counter-reset: a; }
+.ziyaret ol li { counter-increment: a; display: grid; grid-template-columns: 3.2em 1fr; padding: 24px 0; border-top: 1px solid var(--cizgi); }
+.ziyaret ol li::before { content: counter(a); font: 400 30px/1.1 var(--bas); }
+.ziyaret ol h3 { font-size: 26px; } .ziyaret ol p { margin-top: 8px; max-width: 32em; }
+
+/* ============ uzmanlar ============ */
+.uzman { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(24px, 4vw, 64px); margin-top: clamp(36px, 5vw, 76px); }
+.uzman .damla { display: grid; place-items: center; width: clamp(110px, 11vw, 168px); aspect-ratio: 1; border-radius: 0 50% 50% 50%; rotate: 45deg; margin: 24px 0 58px 20px; background: var(--c); }
+.uzman .damla b { rotate: -45deg; font: 400 clamp(34px, 3.6vw, 54px)/1 var(--bas); letter-spacing: -.03em; }
+.uzman h3 { font-size: 30px; } .uzman p { margin: 10px 0 14px; max-width: 24em; }
+.uzman button { background: none; border: 0; padding: 8px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; } .uzman button:hover { text-decoration-color: var(--seftali); text-decoration-thickness: 3px; }
+
+/* ============ randevu ============ */
+.mekan { position: relative; margin-top: clamp(90px, 13vw, 190px); height: min(86vh, 860px); overflow: hidden; }
+.mekan img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; will-change: transform; }
+.randevu { background: var(--murdum); color: #f3edf2; padding: clamp(70px, 9vw, 140px) 0; }
+.randevu :focus-visible { outline-color: var(--seftali); }
+.randevu .izg { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(300px,.65fr); gap: clamp(36px, 7vw, 120px); margin-top: clamp(36px, 5vw, 70px); align-items: start; }
+.randevu fieldset { border: 0; margin: 0 0 40px; padding: 0; min-width: 0; }
+.randevu legend { font: 400 25px/1.2 var(--bas); padding: 0; margin-bottom: 16px; }
+.sec { display: flex; flex-wrap: wrap; gap: 9px; }
+.sec button { min-height: 48px; padding: 8px 18px; border-radius: 26px; border: 0; background: rgba(255,255,255,.09); color: #fff; font-weight: 500; line-height: 1.25; transition: background .2s, color .2s; }
+.sec button:hover { background: rgba(255,255,255,.18); }
+.sec button[aria-pressed=true] { background: var(--seftali); color: var(--murdum); font-weight: 600; }
+.sec button:disabled { background: none; color: #a58b9d; text-decoration: line-through; cursor: not-allowed; }
+.gunler { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px; margin: -4px; }
+.gunler button { flex: none; width: 74px; padding: 10px 0; border-radius: 18px; } .gunler b { display: block; font: 400 26px/1.1 var(--bas); }
+.saatler button { width: 84px; padding: 8px 0; font-variant-numeric: lining-nums tabular-nums; }
+.fis { position: sticky; top: 96px; background: var(--sedef); color: var(--murdum); border-radius: 130px 14px 14px 14px; padding: 52px 30px 30px; }
+.fis h3 { font-size: 30px; padding-left: 38px; min-height: 64px; }
+.fis h3:focus { outline: none; }
+.fis ul { margin: 14px 0; } .fis li, .fis dl div { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-top: 1px solid var(--cizgi); }
+.fis li span:last-child, .fis dd { font-weight: 600; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+.fis .top { font: 400 34px/1.1 var(--bas); display: flex; justify-content: space-between; padding: 18px 0 20px; border-top: 1.5px solid var(--murdum); margin-top: 6px; }
+.fis .btn { width: 100%; } .fis .not { font-size: 14px; line-height: 1.45; margin-top: 14px; color: var(--soluk); }
+.fis .uyari { min-height: 24px; margin-top: 10px; font-weight: 600; font-size: 15px; }
+.alt { background: var(--murdum); color: #cdb9c7; font-size: 14.5px; }
+.alt .kap { border-top: 1px solid rgba(255,255,255,.18); display: grid; grid-template-columns: auto 1fr auto; gap: 30px clamp(30px, 6vw, 90px); padding-top: 44px; padding-bottom: 110px; }
+.alt .logo { color: #fff; } .alt .logo svg { height: 64px; } .alt a { color: #fff; } .alt p + p { margin-top: 12px; }
+.yuzen { position: fixed; z-index: 45; right: 22px; bottom: calc(22px + env(safe-area-inset-bottom)); box-shadow: 0 12px 30px -12px rgba(53,20,44,.6); transition: translate .45s var(--ease), background .2s; }
+.yuzen.gizli { translate: 0 110px; visibility: hidden; transition: translate .45s var(--ease), visibility 0s .45s; }
+
+@media (max-width: 820px) {
+  .ust nav { display: none; }
+  .ust .kap { justify-content: space-between; }
+  .giris { top: 96px; bottom: auto; }
+  .giris h1 { font-size: clamp(54px, 17.5vw, 100px); } .giris p { margin: 26px 0 18px; }
+  .giris .btn.i { display: none; }
+  .harita, .harita-acik .harita { left: 12px; right: 12px; width: auto; top: auto; bottom: 14px; background: var(--sedef); border-radius: 22px; padding: 18px 20px; translate: 0 20px; }
+  .harita-acik .harita { translate: 0 0; }
+  .harita h2 { display: none; } .harita .bilgi { margin: 0; padding: 0; border: 0; } .harita .bilgi h3 { font-size: 23px; }
+  .harita .bilgi p { margin: 6px 0 10px; font-size: 15.5px; line-height: 1.45; } .olcu { margin-bottom: 12px; }
+  .harita .btn { width: 100%; height: 48px; }
+  .nokta span { font-size: 13px; padding: 2px 9px; left: 38px; } .nokta.sol span { right: 38px; }
+  .menu { display: block; } .menu .res { display: none; }
+  .menu li { min-height: 0; padding: 0 0 46px; border: 0 !important; }
+  .menu li > .cer { display: block; width: 100%; aspect-ratio: 4/4.4; overflow: hidden; border-radius: 200px 200px 14px 14px; margin-bottom: 24px; } .menu li > .cer img { width: 100%; height: 100%; object-fit: cover; }
+  .lazer { grid-template-columns: minmax(0,1fr); } .lazer .gorsel { order: -1; } .lazer dl div { grid-template-columns: minmax(0,1fr); gap: 2px; }
+  .menu li:nth-child(even) > .cer { border-radius: 14px 14px 200px 200px; }
+  .ziyaret { grid-template-columns: minmax(0,1fr); } .ziyaret figure { order: 2; }
+  .uzman { grid-template-columns: minmax(0,1fr); gap: 34px; }
+  .uzman article { display: grid; grid-template-columns: 96px 1fr; gap: 22px; } .uzman .damla { width: 76px; margin: 14px 0 0 10px; } .uzman .damla b { font-size: 27px; }
+  .mekan { height: 62vh; }
+  .randevu .izg { grid-template-columns: minmax(0,1fr); } .fis { position: static; }
+  .alt .kap { grid-template-columns: minmax(0,1fr); }
+}
+/* 'font' kısaltması rakam biçimini sıfırlıyor: en sonda geri ver */
+.lazer .topl p, .fis .top, .gunler b, .ziyaret ol li::before { font-variant-numeric: lining-nums; }
+</style>
+</head>
+<body>
+<a class="skip" href="#randevu">Randevuya geç</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 128 78">
+  <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 12v42a14 14 0 0 0 14 14h3M5 29h27"/><path d="M50 29v21a18 18 0 0 0 36 0V29M86 50v18"/><path d="M107 5c-9 15 10 27 1 43-6 11 1 21 14 19"/></g>
+  <path fill="#ec8059" d="M59 2c4.200 5.500 6.200 8 6.200 11.200a6.200 6.200 0 0 1-12.400 0C52.800 10 54.800 7.500 59 2zM77 2c4.200 5.500 6.200 8 6.200 11.200a6.200 6.200 0 0 1-12.400 0C70.800 10 72.800 7.500 77 2z"/></symbol></svg>
+<div class="ornek" role="note"><div class="kap"><span><b>Kurgusal örnek tasarım.</b> Bu site Mehmet Açıkgöz tarafından yalnızca örnek amaçla hazırlanmıştır. “Tül Güzellik” gerçek değildir; hiçbir şirket, işletme veya kişiyle bağlantısı yoktur. Kişiler, fiyatlar ve adres temsilîdir. Fotoğraflar: Unsplash.</span><a href="../ornekler.html">← Tasarımlarıma dön</a></div></div>
+<header class="ust" id="ust"><div class="kap">
+  <a class="logo" href="#" aria-label="Tül Güzellik, başa dön"><svg viewBox="0 0 128 78" aria-hidden="true"><use href="#lg"/></svg></a>
+  <nav aria-label="Ana menü"><a href="#harita" data-harita>Cilt haritası</a><a href="#bakimlar">Bakımlar</a><a href="#lazer">Lazer</a><a href="#uzmanlar">Uzmanlar</a></nav>
+  <a class="btn" href="#randevu">Randevu al</a>
+</div></header>
+
+<main>
+<section class="sahne" id="sahne" aria-label="Tül ve cilt haritası">
+  <div class="yapis" id="yapis">
+    <img id="portre" alt="Doğal ışıkta, önden bakan bir kadın portresi" width="2000" height="2666" fetchpriority="high">
+    <canvas id="tul" aria-hidden="true"></canvas>
+    <div class="giris" id="giris"><div class="kap">
+      <h1>Cildiniz,<br>olduğu gibi.</h1>
+      <p>Cilt, kaş, tırnak bakımı ve lazer epilasyon. Önce cildinize bakar, sonra yalnızca gerekeni yaparız.</p>
+      <div class="dugme"><a class="btn" href="#randevu">Randevu al</a><a class="btn i" href="#harita" data-harita>Cildime ne iyi gelir?</a></div>
+    </div></div>
+    <div id="noktalar"></div>
+    <div class="harita" id="harita"><h2>Nereden başlayalım?</h2><div class="bilgi" id="bilgi" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section class="bolum" id="bakimlar"><div class="kap">
+  <h2>Altı bakım, hepsi tek seansta biter.</h2>
+  <div class="menu"><ul id="liste"></ul><div class="res egik" id="res" aria-hidden="true"></div></div>
+</div></section>
+
+<section class="bolum" id="lazer"><div class="kap lazer">
+  <div class="metin"><h2 class="bas2">Lazer epilasyon, bölge bölge.</h2>
+    <p>Yalnızca istediğiniz bölgeyi seçin, tek seansın süresini ve fiyatını hemen görün. İlk seanstan önce cildinize ve kıl yapınıza bakar, küçük bir alanda deneme yaparız.</p>
+    <h3 id="lBas">Hangi bölge?</h3>
+    <div class="sec" id="lBolge" role="group" aria-labelledby="lBas"></div>
+    <div class="topl"><p id="lTop" aria-live="polite"></p><button type="button" class="btn" data-ekle="lazer">Randevuya ekle</button></div>
+    <dl>
+      <div><dt>Kaç seans?</dt><dd>Çoğu kişide 6–8 seans. Kıl ve cilt yapısına göre değişir; kesin sayı ilk seanslardan sonra belli olur.</dd></div>
+      <div><dt>Ne kadar arayla?</dt><dd>Bölgeye göre 4–8 hafta.</dd></div>
+      <div><dt>Gelmeden önce</dt><dd>Bölgeyi bir gün önce tıraşlayın. Son dört hafta ağda yapmayın ve güneşlenmeyin.</dd></div>
+      <div><dt>Kimlere yapmayız?</dt><dd>Gebelere yapmayız. İlaç kullanıyorsanız ya da cilt rahatsızlığınız varsa önce hekiminize danışın.</dd></div>
+    </dl></div>
+  <div class="gorsel"><div class="g1 derin egik" data-derin="lazer2"><img src="img/guzellik/lazer2.webp" alt="Yatakta uzanan birinin bacağına lazer başlığı tutan uzman" loading="lazy" width="1300" height="1625"></div>
+    <div class="g2 derin egik" data-derin="lazer"><img src="img/guzellik/lazer.webp" alt="Bacak üzerinde yeşil ışıklı lazer başlığı" loading="lazy" width="1100" height="1375"></div></div>
+</div></section>
+
+<section class="bolum"><div class="kap ziyaret">
+  <figure class="derin egik" data-derin="profil"><img src="img/guzellik/profil.webp" alt="Beyaz havluya sarınmış, uzun saçlı bir kadının profili" loading="lazy" width="1100" height="1648"></figure>
+  <div><h2 class="bas2">İlk gelişinizde acele yok.</h2>
+    <ol>
+      <li><div><h3>Önce konuşuruz</h3><p>Kullandığınız ürünleri, alerjilerinizi ve ne istediğinizi dinleriz. On beş dakika sürer, ücreti yoktur.</p></div></li>
+      <li><div><h3>Işık altında bakarız</h3><p>Cildinizi birlikte inceleriz. O gün bakım yapmamak daha doğruysa bunu da söyleriz.</p></div></li>
+      <li><div><h3>Bakımı yapar, notunu veririz</h3><p>Çıkarken evde ne süreceğinizi ve bir sonraki bakımın ne zaman gerektiğini yazılı alırsınız.</p></div></li>
+    </ol></div>
+</div></section>
+
+<section class="bolum" id="uzmanlar"><div class="kap">
+  <h2>Sizi hep aynı uzman karşılar.</h2>
+  <div class="uzman" id="uzman"></div>
+</div></section>
+
+<div class="mekan derin" id="mekan" data-derin="oda"><img src="img/guzellik/oda.webp" alt="Beyaz örtülü bakım yataklarının olduğu, loş ışıklı bakım odası" loading="lazy" width="2000" height="1211"></div>
+
+<section class="randevu" id="randevu"><div class="kap">
+  <h2 class="bas2">Size uyan saati seçin.</h2>
+  <form class="izg" id="form" novalidate>
+    <div>
+      <fieldset><legend>Bakım (en fazla üç)</legend><div class="sec" id="sBakim"></div></fieldset>
+      <fieldset id="fBolge" hidden><legend>Lazer bölgeleri</legend><div class="sec" id="sBolge"></div></fieldset>
+      <fieldset><legend>Uzman</legend><div class="sec" id="sUzman"></div></fieldset>
+      <fieldset><legend>Gün</legend><div class="sec gunler" id="sGun"></div></fieldset>
+      <fieldset style="margin-bottom:0"><legend>Saat</legend><div class="sec saatler" id="sSaat"></div></fieldset>
+    </div>
+    <div class="fis" id="fis"></div>
+  </form>
+</div></section>
+</main>
+<footer class="alt"><div class="kap">
+  <span class="logo"><svg viewBox="0 0 128 78" role="img" aria-label="tül"><use href="#lg"/></svg></span>
+  <div><p>Örnek Mahallesi, Tül Sokak 6, Alsancak, İzmir (temsilî adres)<br>Pazartesi–Cumartesi, 10.00–19.30</p>
+  <p>Fotoğraflar (Unsplash): Evgeny Bauder, engin akyurt, Le Petit, Taylor Heery, Rosalie Gdy, Kelsey Curtis, Chelson Tamares, Icons8 Team, Andreas Conrad, Farhad Ibrahimzade.</p></div>
+  <a href="../ornekler.html">← Tasarımlarıma dön</a>
+</div></footer>
+<a class="btn yuzen gizli" id="yuzen" href="#randevu">Randevu al</a>
+
+<script>
+(function () {
+'use strict';
+var $ = function (s) { return document.querySelector(s); };
+var sinir = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, ara = function (p, a, b) { return sinir((p - a) / (b - a), 0, 1); };
+var yum = function (t) { return t * t * (3 - 2 * t); }, karis = function (a, b, t) { return a + (b - a) * t; };
+var tl = function (n) { return n.toLocaleString('tr-TR') + ' TL'; };
+
+/* ---------- içerik (temsilî) ---------- */
+var BAKIM = [
+  { id: 'nem', ad: 'Nem bakımı', dk: 60, tl: 1900, foto: 'maske', alt: 'Yüzünde beyaz maskeyle uzanan bir kadın', m: 'Temizleme, yumuşak peeling ve kat kat uygulanan nem maskesi. Gerginlik ve pullanma hissi olan ciltler için.' },
+  { id: 'goz', ad: 'Göz çevresi bakımı', dk: 40, tl: 1200, foto: 'goz', alt: 'Kapalı göz ve kaşın yakın çekimi', m: 'Soğuk taş ve ince dokulu serumla yapılan hafif bir uygulama. Uykusuz bir haftanın sonunda çok iyi gelir.' },
+  { id: 'kas', ad: 'Kaş şekillendirme', dk: 30, tl: 600, foto: 'kas', alt: 'Kaşı fırçayla taranan bir kadın', m: 'Kendi kaş çizginizi bozmadan alır, tarar ve sabitleriz. Kalıp kullanmayız.' },
+  { id: 'yuz', ad: 'Yüz masajı', dk: 45, tl: 1400, foto: 'masaj', alt: 'Alnına ve şakağına masaj yapılan bir yüz', m: 'Alın, şakak ve çene kaslarına elle masaj. Gün boyu ekrana bakanların en çok istediği bakım.' },
+  { id: 'dudak', ad: 'Dudak bakımı', dk: 20, tl: 450, foto: 'krem', alt: 'Bej zemin üzerinde krem dokusu', m: 'Şekerli peeling ve balmumu maskesi. Tek başına ya da başka bir bakımın yanında yapılır.' },
+  { id: 'tirnak', ad: 'El ve tırnak bakımı', dk: 60, tl: 800, foto: 'eller', alt: 'Bakımlı, açık renk ojeli iki el', m: 'Törpü, tırnak eti ve el masajı. Oje istemezseniz tırnağı parlatıp bırakırız.' }
+];
+var BOLGE = [
+  { id: 'dudak', ad: 'Üst dudak', dk: 10, tl: 400 }, { id: 'koltuk', ad: 'Koltuk altı', dk: 15, tl: 600 }, { id: 'ykol', ad: 'Yarım kol', dk: 25, tl: 900, ya: 'kol' }, { id: 'kol', ad: 'Tam kol', dk: 35, tl: 1300, ya: 'ykol' },
+  { id: 'ybacak', ad: 'Yarım bacak', dk: 35, tl: 1300, ya: 'bacak' }, { id: 'bacak', ad: 'Tam bacak', dk: 60, tl: 2200, ya: 'ybacak' }, { id: 'bikini', ad: 'Bikini bölgesi', dk: 25, tl: 1000 }, { id: 'sirt', ad: 'Sırt', dk: 40, tl: 1500 }
+];
+var lazerSec = ['koltuk'];
+function lt(k) { return BOLGE.reduce(function (t, b) { return t + (lazerSec.indexOf(b.id) >= 0 ? b[k] : 0); }, 0); }
+var LAZER = { id: 'lazer', ad: 'Lazer epilasyon', get dk() { return lt('dk'); }, get tl() { return lt('tl'); } };
+var BUL = { lazer: LAZER }; BAKIM.forEach(function (b) { BUL[b.id] = b; });
+// konumlar fotoğrafın oranıyla (x, y)
+var NOKTA = [
+  { ad: 'Alın', d: .77, x: .5, y: .312, b: 'yuz', m: 'Çatık kaş çizgisi çoğu zaman kas gerginliğidir. Gevşetmekle başlarız.' },
+  { ad: 'Kaş', d: .73, x: .645, y: .368, b: 'kas', m: 'Yüzün çerçevesi. Az almak, sonradan doldurmaktan iyidir.' },
+  { ad: 'Göz çevresi', d: .7, x: .425, y: .437, b: 'goz', sol: 1, m: 'Yüzün en ince derisi burada. Hafif doku ve serin uygulama ister.' },
+  { ad: 'Yanak', d: .72, x: .625, y: .475, b: 'nem', m: 'Nem kaybı önce burada hissedilir: gerginlik, matlık, pullanma.' },
+  { ad: 'Dudak', d: .74, x: .515, y: .552, b: 'dudak', sol: 1, m: 'Kendi yağını üretemez, bu yüzden çabuk kurur.' }
+];
+var UZMAN = [
+  { id: 'derya', ad: 'Derya Soylu', kis: 'ds', c: '#f4a582', m: 'En çok cilt bakımı, yüz masajı ve lazer epilasyon yapar. Hassas ciltlerde deneyimlidir.', izin: 1 },
+  { id: 'ece', ad: 'Ece Alkan', kis: 'ea', c: '#bcb4cf', m: 'En çok kaş ve göz çevresiyle ilgilenir. Doğal çizgiyi korur.', izin: 3 },
+  { id: 'nil', ad: 'Nil Tuna', kis: 'nt', c: '#c9ccc0', m: 'En çok el, tırnak ve dudak bakımı yapar.', izin: 5 }
+];
+var GUN = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'], GUNU = ['pazar', 'pazartesi', 'salı', 'çarşamba', 'perşembe', 'cuma', 'cumartesi'];
+
+/* ---------- üst çubuk, yüzen düğme ---------- */
+var sahne = $('#sahne'), yapis = $('#yapis'), rand = $('#randevu');
+
+/* ---------- randevu ---------- */
+var secim = { b: [], u: 'derya', g: null, s: null }, bitti = false;
+var gunler = []; (function () { var d = new Date(); d.setHours(12, 0, 0, 0); while (gunler.length < 12) { d = new Date(d.getTime() + 864e5); if (d.getDay()) gunler.push(d); } })();
+function sure() { return secim.b.reduce(function (t, i) { return t + BUL[i].dk; }, 0); }
+function uz() { return UZMAN.find(function (u) { return u.id === secim.u; }); }
+function saatler() {
+  var r = [], d = secim.g == null ? null : gunler[secim.g];
+  for (var m = 600; m <= 1110; m += 45) { var dolu = d && ((d.getDate() * 7 + m / 45 * 5 + secim.u.length * 3) % 10) < 3; r.push({ m: m, ad: ('0' + Math.floor(m / 60)).slice(-2) + '.' + ('0' + m % 60).slice(-2), yok: !!dolu || m + Math.max(sure(), 20) > 1170 }); }
+  return r;
+}
+function dugme(ic, basili, veri, yok, etiket) { return '<button type="button" ' + veri + ' aria-pressed="' + !!basili + '"' + (yok ? ' disabled' : '') + (etiket ? ' aria-label="' + etiket + '"' : '') + '>' + ic + '</button>'; }
+function odakli(el, html) { // yeniden çizince klavye odağı kaybolmasın
+  var a = document.activeElement, i = el.contains(a) ? [].indexOf.call(el.children, a) : -1; el.innerHTML = html; if (i >= 0 && el.children[i]) el.children[i].focus({ preventScroll: true });
+}
+function ciz() {
+  if (secim.g != null && gunler[secim.g].getDay() === uz().izin) secim.g = null;
+  var sl = saatler(); if (secim.s != null && (secim.g == null || !sl.some(function (x) { return x.m === secim.s && !x.yok; }))) secim.s = null;
+  odakli($('#sBakim'), BAKIM.concat(LAZER).map(function (b) { return dugme(b.ad, secim.b.indexOf(b.id) >= 0, 'data-b="' + b.id + '"'); }).join(''));
+  var bol = function (fiyat) { return BOLGE.map(function (b) { return dugme(b.ad + (fiyat ? '<small>' + tl(b.tl) + '</small>' : ''), lazerSec.indexOf(b.id) >= 0, 'data-l="' + b.id + '"'); }).join(''); };
+  odakli($('#lBolge'), bol(true)); odakli($('#sBolge'), bol(false)); $('#fBolge').hidden = secim.b.indexOf('lazer') < 0;
+  $('#lTop').innerHTML = tl(LAZER.tl) + '<span>' + LAZER.dk + ' dakika, tek seans</span>';
+  odakli($('#sUzman'), UZMAN.map(function (u) { return dugme(u.ad, u.id === secim.u, 'data-u="' + u.id + '"'); }).join(''));
+  var g = $('#sGun'), kay = g.scrollLeft;
+  odakli(g, gunler.map(function (d, i) { return dugme(GUN[d.getDay()] + '<b>' + d.getDate() + '</b>', i === secim.g, 'data-g="' + i + '"', d.getDay() === uz().izin, d.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' })); }).join('')); g.scrollLeft = kay;
+  odakli($('#sSaat'), sl.map(function (x) { return dugme(x.ad, x.m === secim.s, 'data-s="' + x.m + '"', x.yok); }).join(''));
+  fis(sl);
+  document.querySelectorAll('[data-ekle]').forEach(function (b) { var v = secim.b.indexOf(b.dataset.ekle) >= 0; b.classList.toggle('var', v); b.textContent = v ? 'Eklendi, çıkar' : 'Randevuya ekle'; b.setAttribute('aria-pressed', v); });
+  $('#yuzen').textContent = secim.b.length ? 'Randevu al (' + secim.b.length + ')' : 'Randevu al';
+}
+function fis(sl) {
+  var s = sl.find(function (x) { return x.m === secim.s; }), g = secim.g == null ? null : gunler[secim.g];
+  var liste = secim.b.map(function (i) { return '<li><span>' + BUL[i].ad + (i === 'lazer' ? '<br><small>' + BOLGE.filter(function (b) { return lazerSec.indexOf(b.id) >= 0; }).map(function (b) { return b.ad; }).join(', ') + '</small>' : '') + '</span><span>' + tl(BUL[i].tl) + '</span></li>'; }).join('');
+  var ne = '<dl><div><dt>Uzman</dt><dd>' + uz().ad + '</dd></div><div><dt>Gün</dt><dd>' + (g ? g.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }) : 'Seçilmedi') + '</dd></div><div><dt>Saat</dt><dd>' + (s ? s.ad : 'Seçilmedi') + '</dd></div>' + (secim.b.length ? '<div><dt>Süre</dt><dd>' + sure() + ' dakika</dd></div>' : '') + '</dl>';
+  var top = '<div class="top"><span>Toplam</span><span>' + tl(secim.b.reduce(function (t, i) { return t + BUL[i].tl; }, 0)) + '</span></div>';
+  $('#fis').innerHTML = bitti
+    ? '<h3 tabindex="-1">Randevunuz hazır.</h3><ul>' + liste + '</ul>' + ne + top + '<button type="button" class="btn i" data-yeni>Yeni randevu</button><p class="not">Bu bir örnek sitedir. Bilgiler hiçbir yere gönderilmedi, gerçek bir randevu oluşmadı.</p>'
+    : '<h3>Randevunuz</h3><ul>' + (liste || '<li><span>Henüz bakım seçmediniz.</span></li>') + '</ul>' + ne + top + '<button class="btn">Randevuyu tamamla</button><p class="uyari" role="status" id="uyari"></p>';
+}
+function uyar(t) { var u = $('#uyari'); if (u) u.textContent = t; }
+function ekle(id) {
+  bitti = false; var i = secim.b.indexOf(id), dolu = false;
+  if (i >= 0) secim.b.splice(i, 1); else if (secim.b.length < 3) secim.b.push(id); else dolu = true;
+  ciz(); if (dolu) uyar('En fazla üç bakım seçebilirsiniz.'); return !dolu;
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
+  if (d.ekle) { if (!ekle(d.ekle)) { b.textContent = 'En fazla üç bakım'; setTimeout(ciz, 1600); } }
+  else if (d.b) ekle(d.b);
+  else if (d.l) { // yarım ve tam aynı anda seçilmez, en az bir bölge kalır
+    bitti = false; var j = lazerSec.indexOf(d.l), bl = BOLGE.find(function (x) { return x.id === d.l; });
+    if (j >= 0) { if (lazerSec.length > 1) lazerSec.splice(j, 1); } else { lazerSec = lazerSec.filter(function (x) { return x !== bl.ya; }).concat(d.l); } ciz();
+  }
+  else if (d.u) { bitti = false; secim.u = d.u; ciz(); if (b.hasAttribute('data-git')) rand.scrollIntoView(); }
+  else if (d.g) { bitti = false; secim.g = +d.g; ciz(); }
+  else if (d.s) { bitti = false; if (secim.g == null) { uyar('Önce bir gün seçin.'); return; } secim.s = +d.s; ciz(); }
+  else if (d.n) nokta(+d.n);
+  else if ('yeni' in d) { bitti = false; secim = { b: [], u: secim.u, g: null, s: null }; ciz(); }
+});
+$('#form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var eksik = !secim.b.length ? 'Bir bakım seçin.' : secim.g == null ? 'Bir gün seçin.' : secim.s == null ? 'Bir saat seçin.' : '';
+  if (eksik) return uyar(eksik); bitti = true; ciz(); $('#fis h3').focus({ preventScroll: true });
+});
+
+/* ---------- bakım listesi, uzmanlar ---------- */
+$('#liste').innerHTML = BAKIM.map(function (b, i) { return '<li data-i="' + i + '"><div class="cer derin" data-derin="' + b.foto + '"><img src="img/guzellik/' + b.foto + '.webp" alt="' + b.alt + '" loading="lazy"></div><h3>' + b.ad + '</h3><p>' + b.m + '</p><div class="olcu"><span>' + b.dk + ' dakika</span><span>' + tl(b.tl) + '</span></div><button type="button" class="btn i" data-ekle="' + b.id + '">Randevuya ekle</button></li>'; }).join('');
+$('#res').innerHTML = BAKIM.map(function (b, i) { return '<img src="img/guzellik/' + b.foto + '.webp" alt="" loading="lazy"' + (i ? '' : ' class="on"') + '>'; }).join('');
+var resler = [].slice.call($('#res').children), acik = 0, resDerin = null;
+var gz = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var i = +e.target.dataset.i; if (i === acik) return; [].forEach.call(resler, function (r, k) { r.className = k === i ? 'on' : k === acik ? 'eski' : ''; }); acik = i; if (resDerin) resDerin.sec(i); }); }, { rootMargin: '-50% 0px -50% 0px' });
+document.querySelectorAll('#liste li').forEach(function (l) { gz.observe(l); });
+$('#uzman').innerHTML = UZMAN.map(function (u) { return '<article><div class="damla" style="--c:' + u.c + '" aria-hidden="true"><b>' + u.kis + '</b></div><div><h3>' + u.ad + '</h3><p>' + u.m + ' İzin günü ' + GUNU[u.izin] + '.</p><button type="button" data-u="' + u.id + '" data-git>' + u.ad.split(' ')[0] + ' ile randevu al</button></div></article>'; }).join('');
+
+/* ---------- cilt haritası ---------- */
+$('#noktalar').innerHTML = NOKTA.map(function (n, i) { return '<button type="button" class="nokta' + (n.sol ? ' sol' : '') + '" data-n="' + i + '" aria-pressed="false" tabindex="-1"><i></i><span>' + n.ad + '</span></button>'; }).join('');
+var nk = [].slice.call(document.querySelectorAll('.nokta'));
+function nokta(i) {
+  var n = NOKTA[i], b = BUL[n.b]; nk.forEach(function (e, k) { e.setAttribute('aria-pressed', k === i); });
+  $('#bilgi').innerHTML = '<h3>' + b.ad + '</h3><p>' + n.m + '</p><div class="olcu"><span>' + b.dk + ' dakika</span><span>' + tl(b.tl) + '</span></div><button type="button" class="btn" data-ekle="' + b.id + '">Randevuya ekle</button>';
+  ciz();
+}
+nokta(3);
+document.querySelectorAll('[data-harita]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); scrollTo({ top: sahne.offsetTop + (sahne.offsetHeight - innerHeight) * .86, behavior: 'smooth' }); }); });
+
+/* ---------- derinlik: her fotoğrafın gerçek derinlik haritası var (img/guzellik/derinlik/<ad>.webp, beyaz = yakın) ---------- */
+// bakış çizgisi yakından uzağa derinlik yüzeyine çarpana kadar izlenir: öndeki parça arkadakini gerçekten örter
+var IZ = 'const float ODAK = .42;\n' +
+'vec3 izle(sampler2D D, vec2 u0, vec2 v, float K){ float z = 1., s = 1. / K, pz = 1., pd = 0.; for (float i = 0.; i <= K; i++) { float d = textureLod(D, u0 - v * (z - ODAK), 0.).r; if (d >= z) { for (int j = 0; j < 5; j++) { float m = .5 * (pz + z), dm = textureLod(D, u0 - v * (m - ODAK), 0.).r; if (dm >= m) { z = m; d = dm; } else { pz = m; pd = dm; } } float a = pz - pd, b = d - z; if (b > .06 && a > .05) return vec3(u0 - v * (pz + .1 - ODAK), pd); z = mix(pz, z, a / max(a + b, 1e-4)); break; } pz = z; pd = d; z = max(z - s, 0.); }\n' +
+' return vec3(u0 - v * (z - ODAK), z); }\n' +
+'float isikla(sampler2D D, vec2 u, float z, vec2 bak, float e){ vec2 n = vec2(textureLod(D, u + vec2(e, 0.), 1.).r - textureLod(D, u - vec2(e, 0.), 1.).r, textureLod(D, u + vec2(0., e), 1.).r - textureLod(D, u - vec2(0., e), 1.).r);\n' +
+' float yuzey = 1. - smoothstep(.07, .2, length(n)), kom = textureLod(D, u, 3.).r; yuzey *= (1. - smoothstep(.05, .16, abs(kom - z))) * smoothstep(.2, .42, z);\n' + // derinlik kenarında ışık yok: kesik kâğıt konturu olmasın
+' return (1. + clamp(dot(n, bak + vec2(0., .35)) * 1.5, -.15, .12) * yuzey) * (1. - clamp((textureLod(D, u, 5.2).r - z - .06) * .5, 0., .16)); }\n'; // yüzey ışığı + öndeki parçanın arkaya düşen gölgesi
+var bakis = { x: 0, y: 0, hx: 0, hy: 0, oyn: false, son: -9e9 }, derinler = [], ince = matchMedia('(pointer: fine)').matches;
+addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; bakis.hx = -(e.clientX / innerWidth * 2 - 1); bakis.hy = -(e.clientY / innerHeight * 2 - 1); bakis.son = performance.now(); }, { passive: true });
+function bakGuncelle(now, dt) {
+  if (!ince) { bakis.hx = .75 * Math.sin(now * .00055); bakis.hy = .4 * Math.sin(now * .0004 + 1); } // dokunmatikte fotoğraflar yavaşça kendiliğinden döner
+  var y = 1 - Math.exp(-dt * 4), dx = (bakis.hx - bakis.x) * y, dy = (bakis.hy - bakis.y) * y; bakis.x += dx; bakis.y += dy; bakis.oyn = Math.abs(dx) + Math.abs(dy) > 2e-4;
+}
+var DFS = '#version 300 es\nprecision highp float; out vec4 o; uniform sampler2D A, B, DA, DB, FON; uniform vec2 coz, oa, ob, bak; uniform float gec, dol, ka, kb, fonVar;\n' + IZ +
+'vec3 al(sampler2D s, sampler2D D, vec2 q, vec2 olc, float k){ vec2 u0 = (q - .5) * olc * .9 + .5; vec2 v = bak * vec2(.072, .072 * k) * olc.x + (u0 - .5) * dol; vec3 h = izle(D, u0, v, clamp(ceil(length(v / fwidth(u0)) / 2.4), 6., 34.));\n' +
+' float yum = exp2(smoothstep(.34, .0, h.z) * 1.7); vec3 c = textureGrad(s, h.xy, dFdx(u0) * yum, dFdy(u0) * yum).rgb; c *= isikla(D, h.xy, h.z, bak, .012); if (fonVar > 0.) { vec2 f = u0 + v * ODAK; c = mix(c, textureLod(FON, f, 0.).rgb * (1. - .2 * textureLod(D, f + bak * .02 + vec2(-.016, -.016), 5.2).r), 1. - smoothstep(.1, .3, h.z)); } return c; }\n' +
+'void main(){ vec2 q = vec2(gl_FragCoord.x, coz.y - gl_FragCoord.y) / coz; vec3 c;\n' +
+' if (gec >= 1.) c = al(B, DB, q, ob, kb); else { float e = gec * 1.16 - .08 + .035 * sin(q.y * 6. + gec * 4.); float m = smoothstep(e - .004, e + .004, q.x);\n' +
+'  c = mix(al(B, DB, q, ob, kb), al(A, DA, q, oa, ka), m); float g = exp(-max(q.x - e, 0.) * 26.) * m; c *= 1. - .3 * g; c += .22 * exp(-abs(q.x - e) * 160.); }\n' +
+' o = vec4(c, 1.); }';
+function resim(u) { var m = new Image(); m.src = u; return m; }
+function doku(g, m, ic, bic) {
+  var t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.pixelStorei(g.UNPACK_ALIGNMENT, 1); g.texImage2D(g.TEXTURE_2D, 0, ic, bic, g.UNSIGNED_BYTE, m); g.generateMipmap(g.TEXTURE_2D);
+  g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.MIRRORED_REPEAT); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.MIRRORED_REPEAT); return t;
+}
+function Derin(kutu, adlar) { this.k = kutu; this.a = adlar; this.i = 0; this.o = 0; this.g = 1; this.r = {}; this.gl = null; this.gor = false; this.kirli = true; this.y = 9; }
+Derin.prototype = {
+  kur: function () {
+    var c = document.createElement('canvas'), g = c.getContext('webgl2', { alpha: false, antialias: false }); if (!g) { this.olu = true; return; }
+    var pr = g.createProgram(); [[g.VERTEX_SHADER, VS], [g.FRAGMENT_SHADER, DFS]].forEach(function (x) { var s = g.createShader(x[0]); g.shaderSource(s, x[1]); g.compileShader(s); if (!g.getShaderParameter(s, g.COMPILE_STATUS)) console.warn(g.getShaderInfoLog(s)); g.attachShader(pr, s); }); g.linkProgram(pr); g.useProgram(pr);
+    if (!g.getProgramParameter(pr, g.LINK_STATUS)) { this.olu = true; return; }
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); var a = g.getAttribLocation(pr, 'a'); g.enableVertexAttribArray(a); g.vertexAttribPointer(a, 2, g.FLOAT, false, 0, 0);
+    var U = this.U = {}; ['A', 'B', 'DA', 'DB', 'coz', 'oa', 'ob', 'bak', 'ka', 'kb', 'dol', 'gec', 'FON', 'fonVar'].forEach(function (n) { U[n] = g.getUniformLocation(pr, n); }); g.uniform1i(U.A, 0); g.uniform1i(U.B, 1); g.uniform1i(U.DA, 2); g.uniform1i(U.DB, 3); g.uniform1i(U.FON, 4);
+    var ben = this; c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (ben.c === c) ben.birak(); }); this.c = c; this.gl = g; this.r = {}; this.yukle(this.i);
+  },
+  birak: function () { if (!this.gl) return; var g = this.gl; this.gl = null; this.c.remove(); this.c = null; this.r = {}; var x = g.getExtension('WEBGL_lose_context'); if (x && !g.isContextLost()) x.loseContext(); },
+  yukle: function (i) {
+    if (this.r[i] || i < 0 || i >= this.a.length) return; var ben = this, r = this.r[i] = { ok: false }, m = resim('img/guzellik/' + this.a[i] + '.webp'), z = resim('img/guzellik/derinlik/' + this.a[i] + '.webp');
+    var f = this.fon ? resim('img/guzellik/derinlik/' + this.fon + '-fon.webp') : null;
+    Promise.all([m.decode(), z.decode(), f && f.decode()]).then(function () { var g = ben.gl; if (!g || ben.r[i] !== r) return; g.activeTexture(g.TEXTURE0); r.t = doku(g, m, g.RGB8, g.RGB); r.d = doku(g, z, g.R8, g.RED); if (f) { g.activeTexture(g.TEXTURE4); doku(g, f, g.RGB8, g.RGB); g.uniform1f(ben.U.fonVar, 1); } r.o = m.naturalWidth / m.naturalHeight; r.ok = true; ben.kirli = true; }).catch(function () {});
+  },
+  sec: function (i) { if (i === this.i) return; this.o = this.i; this.i = i; this.g = 0; this.kirli = true; if (this.gl) this.yukle(i); },
+  olc: function () { this.w = this.k.clientWidth; this.h = this.k.clientHeight; this.kirli = true; },
+  adim: function (dt) {
+    if (!this.gor || this.olu) return; if (!this.gl) { this.kur(); if (!this.gl) return; this.olc(); }
+    var b = this.r[this.i], a = this.r[this.o]; if (!b || !b.ok || !this.w) return;
+    var r = this.k.getBoundingClientRect(), y = sinir(((r.top + r.height / 2) / innerHeight - .5) * 1.5, -1, 1), bx = bakis.x, by = sinir(bakis.y * .7 + y, -1.2, 1.2); // kaydırma da bakış açısını değiştirir
+    if (this.g < 1) { this.g = Math.min(1, this.g + dt / .85); this.kirli = true; }
+    if (!this.kirli && !bakis.oyn && Math.abs(by - this.y) < .0015) return; this.kirli = false; this.y = by;
+    var g = this.gl, U = this.U, o = Math.min(devicePixelRatio || 1, ince ? 1.5 : 1.75, 1250 / this.w, DPR), W = Math.round(this.w * o), H = Math.round(this.h * o), ko = this.w / this.h;
+    if (this.c.width !== W || this.c.height !== H) { this.c.width = W; this.c.height = H; g.viewport(0, 0, W, H); }
+    if (this.g < 1 && !(a && a.ok)) this.g = 1; var e = this.g; e = e < .5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2;
+    var ver = function (n, t, uo, uk) { g.activeTexture(g.TEXTURE0 + n); g.bindTexture(g.TEXTURE_2D, t.t); g.activeTexture(g.TEXTURE2 + n); g.bindTexture(g.TEXTURE_2D, t.d); g.uniform2f(uo, Math.min(1, ko / t.o), Math.min(1, t.o / ko)); g.uniform1f(uk, t.o); };
+    ver(1, b, U.ob, U.kb); ver(0, this.g < 1 ? a : b, U.oa, U.ka); g.uniform1f(U.dol, .13 - .17 * Math.abs(y)); // ekranın ortasına geldikçe kamera yaklaşır
+    g.uniform2f(U.coz, W, H); g.uniform2f(U.bak, bx * (this.guc || 1), by * (this.guc || 1)); g.uniform1f(U.gec, this.g < 1 ? e : 1); g.drawArrays(g.TRIANGLES, 0, 3);
+    if (!this.c.parentNode) this.k.appendChild(this.c);
+    if (this.k.classList.contains('egik')) { this.k.style.setProperty('--bx', bx.toFixed(3)); this.k.style.setProperty('--by', by.toFixed(3)); }
+  }
+};
+[].slice.call(document.querySelectorAll('[data-derin]')).forEach(function (k) { var d = new Derin(k, [k.dataset.derin]); if (k.dataset.derin === 'profil') d.fon = 'profil'; if (k.dataset.derin === 'oda') d.guc = .4; // düz çizgiler (kapı) dalgalanmasın
+  derinler.push(d); });
+resDerin = new Derin($('#res'), BAKIM.map(function (b) { return b.foto; })); derinler.push(resDerin);
+var dg = new IntersectionObserver(function (es) { es.forEach(function (e) { var d = derinler.find(function (x) { return x.k === e.target; }); d.gor = e.isIntersecting; if (d.gor) d.kirli = true; else if (!ince) d.birak(); }); }, { rootMargin: '25% 0px 25% 0px' }); // telefonda ekrandan çıkan tuval bırakılır
+derinler.forEach(function (d) { dg.observe(d.k); }); addEventListener('resize', function () { derinler.forEach(function (d) { d.olc(); }); });
+
+// masaüstünde tuvaller sayfa boştayken teker teker hazırlanır: ilk görünüşte kare takılmaz
+if (ince) addEventListener('load', function () {
+  var isler = []; derinler.forEach(function (d) { if (d.k.clientWidth) { isler.push(function () { if (!d.gl && !d.olu) { d.kur(); if (d.gl) d.olc(); } }); for (var q = 1; q < d.a.length; q++) (function (q) { isler.push(function () { if (d.gl) d.yukle(q); }); })(q); } });
+  var bos = window.requestIdleCallback || function (f) { return setTimeout(f, 60); }; (function sirada() { var f = isler.shift(); if (f) setTimeout(function () { bos(function () { f(); sirada(); }, { timeout: 1500 }); }, 120); })();
+});
+
+/* ---------- sahne: portre, tül, yakınlaşma ---------- */
+var img = $('#portre'), cv = $('#tul'), giris = $('#giris'), EN = 2000, BOY = 2666, ORAN = BOY / EN;
+var W = 0, H = 0, dar = false, p = 0, hiz = 0, hedef = 0, haritaAcik = null;
+var fare = { x: .7, y: .45, hx: .7, hy: .45, g: 0, hg: 0 }, sonDok = -9e9;
+img.src = 'img/guzellik/portre' + (innerWidth <= 820 ? '-k' : '') + '.webp';
+var gl = null, U = {}, hazir = false;
+var VS = '#version 300 es\nin vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }';
+var FS = '#version 300 es\nprecision highp float; out vec4 o; uniform sampler2D foto; uniform vec2 coz; uniform vec4 yer; uniform float t, ac, yuzX; uniform vec3 fare; uniform vec2 bak;\n' +
+IZ + 'uniform sampler2D derinlik, fon; uniform float dol; const vec2 YUZ = vec2(.52, .45);\n' +
+'float disari(vec2 u){ vec2 d = max(-u, u - 1.); return max(d.x, d.y); }\n' +
+'vec2 kay(vec2 u){ return bak * vec2(.05, .0375) + (u - YUZ) * dol; }\n' +
+'vec3 cek(vec2 u, float l){ float dis = disari(u); return textureLod(foto, clamp(u, .004, .996), max(l, max(smoothstep(-.07, .03, dis) * 6.6, min(max(dis, 0.) * 40., 7.4)))).rgb; }\n' +
+'vec3 net3b(vec2 px, float l){ vec2 u = (px - yer.xy) / yer.zw; float dis = disari(u); if (dis > .02) return cek(u, l); vec2 kk = kay(u) * (1. - smoothstep(-.06, .02, dis)); vec3 h = textureLod(derinlik, u - kk * .2, 5.6).r < .004 ? vec3(u + kk * ODAK, 0.) : izle(derinlik, u, kk, clamp(ceil(length(kk * yer.zw) / 2.6), 6., 34.)); vec3 on = cek(h.xy, l) * mix(isikla(derinlik, h.xy, h.z, bak, .009), 1., smoothstep(-.1, .0, dis));\n' +
+' vec2 f = u + kay(u) * ODAK; float ar = (1. - smoothstep(.1, .3, h.z)) * (1. - smoothstep(-.12, -.02, dis)); return mix(on, textureLod(fon, clamp(f, .01, .99), 0.).rgb * (1. - .17 * textureLod(derinlik, f + bak * .012 + vec2(-.012, -.016), 5.2).r), ar); }\n' +
+'vec3 resim(vec2 px, float l){ vec2 u = (px - yer.xy) / yer.zw; if (disari(u) < 0.) u -= kay(u) * (textureLod(derinlik, u, 3.).r - ODAK); return cek(u, l); }\n' +
+'float kiv(float u, float y){ u += .010 * sin(y * 2.6 + t * .35 + u * 7.) + .004 * sin(y * 6.1 - t * .5 + u * 23.); return .62 * sin(u * 31.) + .30 * sin(u * 67. + 1.7) + .17 * sin(u * 127. + 4.1 + .6 * sin(y * 3.)); }\n' +
+'void main(){ vec2 px = vec2(gl_FragCoord.x, coz.y - gl_FragCoord.y); vec2 q = px / coz; float as = coz.x / coz.y;\n' +
+' float gec = smoothstep(0., 1., clamp(ac * 1.45 - .45 * q.y * q.y, 0., 1.));\n' +
+' float dal = (.026 * smoothstep(0., .25, gec) * (1. - .7 * gec)) * sin(q.y * 5. + t * .7) ;\n' +
+' float sol = mix(yuzX, -.10, gec) + dal, sag = mix(yuzX, 1.10, gec) - dal * .8;\n' +
+' \n' +
+' float dSol = sol - q.x, dSag = q.x - sag; float ic = max(dSol, dSag); bool acik = ic < .004 && gec > 0.; vec3 net = acik ? net3b(px, max(0., log2(float(textureSize(foto, 0).x) / max(yer.z, 1.)) - .3)) : vec3(.8);\n' +
+' if (ic < -.05) { o = vec4(net, 1.); return; }\n' +
+' bool s = dSol > dSag; float gen = s ? max(sol, .001) : max(1. - sag, .001), tam = s ? yuzX : 1. - yuzX; float sik = clamp(tam / gen, 1., 9.);\n' +
+' float u = s ? q.x / gen * tam : 1. - (1. - q.x) / gen * tam; u *= max(as, .62) * .72; u -= bak.x * .016;\n' +
+' vec2 fd = (q - fare.xy) * vec2(as, 1.); float bas = fare.z * exp(-dot(fd, fd) * 13.); u += fd.x * bas * .16;\n' +
+' float e = .0016, k0 = kiv(u, q.y), egim = (kiv(u + e, q.y) - k0) / e * .018 * (1. - bas * .55);\n' +
+' float isik = .5 + .5 * egim / sqrt(1. + egim * egim); float gol = smoothstep(-1., .3, k0);\n' +
+' vec3 kumas = mix(vec3(.66,.61,.69), vec3(.985,.975,.99), isik * .72 + .28 * gol);\n' +
+' float yog = .60 + .20 * abs(egim) / (1. + abs(egim)) + .10 * (1. - gol) + .05 * (sik - 1.); yog = clamp(yog - bas * .42, .12, .95);\n' +
+' vec3 arka = resim(px + vec2(egim * 9., 0.) * coz.y / 900., mix(4.3, 1.6, bas));\n' +
+' vec3 ort = mix(arka * mix(.93, 1., gol), kumas, yog);\n' +
+' float ayr = smoothstep(.0, .06, gec); float kenar = max(smoothstep(0., .0022, ic), 1. - ayr); ort = mix(ort, vec3(.99), (1. - smoothstep(.002, .005, ic)) * .45 * ayr);\n' +
+' float golge = .26 * exp(min(ic, 0.) * 60.) * step(.001, gec);\n' +
+' float gr = fract(sin(dot(px, vec2(12.9898, 78.233))) * 43758.5453) - .5; net += gr * .012; ort += gr * .012;\n' +
+' o = vec4(mix(net * (1. - golge), ort, kenar), 1.); }';
+function kur() {
+  try {
+    gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' }); if (!gl) return dus();
+    var pr = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); gl.attachShader(pr, s); });
+    gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    ['coz', 'yer', 't', 'ac', 'yuzX', 'fare', 'bak', 'dol', 'foto', 'derinlik', 'fon'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.activeTexture(gl.TEXTURE1); doku(gl, dimg, gl.R8, gl.RED); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(U.foto, 0); gl.uniform1i(U.derinlik, 1); gl.activeTexture(gl.TEXTURE2); doku(gl, fimg, gl.RGB8, gl.RGB); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(U.fon, 2);
+    hazir = true; boyut();
+  } catch (e) { console.warn('tül çizilemedi', e); dus(); }
+}
+function dus() { gl = null; hazir = false; cv.style.display = 'none'; boyut(); } // WebGL yoksa: fotoğraf bulanıktan nete açılır
+cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); dus(); });
+var dimg = resim('img/guzellik/derinlik/portre.webp'); var fimg = resim('img/guzellik/derinlik/portre-fon.webp'); Promise.all([img.decode(), dimg.decode(), fimg.decode()]).then(kur, dus);
+var DPR = Math.min(devicePixelRatio || 1, 1.5), kirli = true;
+function boyut() { W = yapis.clientWidth; H = yapis.clientHeight; dar = W <= 820; if (hazir) { var w = Math.round(W * DPR), h = Math.round(H * DPR); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } } kirli = true; kaydir(); }
+// fotoğrafın ekrandaki yeri: yüz merkezi (.52,.45) sabitlenir, yaklaşma z
+function yerlesim(z) {
+  var h = H * (dar ? karis(.9, 1.2, z) : karis(1.14, 1.86, z)), w = h / ORAN, fx = W * (dar ? .5 : karis(.7, .66, z)), fy = H * (dar ? karis(.68, .355, z) : karis(.52, .53, z));
+  if (dar && w < W * .98) { w = W * .98; h = w * ORAN; }
+  return { x: fx - w * .52, y: fy - h * .45, w: w, h: h, fx: fx / W };
+}
+function kaydir() {
+  var r = sahne.getBoundingClientRect(); hedef = sinir(-r.top / (r.height - H), 0, 1);
+  $('#ust').classList.toggle('dolu', hedef > .4);
+  var rr = rand.getBoundingClientRect(); $('#yuzen').classList.toggle('gizli', r.bottom > H * .6 || (rr.top < H * .7));
+}
+addEventListener('scroll', kaydir, { passive: true }); addEventListener('resize', boyut);
+yapis.addEventListener('pointermove', function (e) { var r = yapis.getBoundingClientRect(); fare.hx = (e.clientX - r.left) / W; fare.hy = (e.clientY - r.top) / H; fare.hg = 1; sonDok = performance.now(); }, { passive: true });
+var son = performance.now(), basla = son, sayac = 0, top_ = 0;
+function kare(now) {
+  requestAnimationFrame(kare);
+  var ham = now - son; son = now; var dt = Math.min(.034, ham / 1000);
+  if (document.hidden) return; bakGuncelle(now, dt); for (var di = 0; di < derinler.length; di++) derinler[di].adim(dt);
+  if (sahne.getBoundingClientRect().bottom < 0) return;
+  // yaylı yumuşatma: tekerlek adımlarında hız sıçramaz
+  var w = 7, eski = p; hiz += (w * w * (hedef - p) - 2 * w * hiz) * dt; p = sinir(p + hiz * dt, 0, 1); if (Math.abs(hedef - p) < 1e-5 && Math.abs(hiz) < 1e-5) { p = hedef; hiz = 0; }
+  var ac = ara(p, .04, .5), z = yum(ara(p, .36, .74)), t = (now - basla) / 1000;
+  if (now - sonDok > 2600) { fare.hx = yerX + .09 * Math.sin(t * .5); fare.hy = (dar ? .66 : .5) + .1 * Math.sin(t * .37 + 1); fare.hg = .8; } // dokunulmadığında tül yüzün üzerinde kendiliğinden incelir
+  var y = 1 - Math.exp(-dt * 4.5); fare.x += (fare.hx - fare.x) * y; fare.y += (fare.hy - fare.y) * y; fare.g += (fare.hg - fare.g) * y;
+  var tulVar = ac < 1; if (!tulVar && p === eski && !kirli && !bakis.oyn) return; kirli = false;
+  var l = yerlesim(z); yerX = l.fx;
+  if (hazir) {
+    gl.uniform2f(U.coz, cv.width, cv.height); var o = cv.width / W; gl.uniform4f(U.yer, l.x * o, l.y * o, l.w * o, l.h * o);
+    gl.uniform1f(U.t, t); gl.uniform1f(U.ac, ac); gl.uniform1f(U.yuzX, l.fx); gl.uniform3f(U.fare, fare.x, fare.y, fare.g); gl.uniform2f(U.bak, bakis.x, bakis.y); gl.uniform1f(U.dol, dolly = .16 * z - .05); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // yavaş cihaz: çözünürlük yalnız aşağı iner
+    if (ham < 120 && now - basla > 1500) { top_ += ham; if (++sayac === 60) { if (top_ / 60 > 21 && DPR > .75) { DPR = DPR > 1 ? 1 : .75; boyut(); gl.drawArrays(gl.TRIANGLES, 0, 3); } sayac = top_ = 0; } }
+  } else { img.style.filter = ac < 1 && img.complete ? 'blur(' + (18 * (1 - ac)).toFixed(1) + 'px)' : 'none'; img.style.width = l.w + 'px'; img.style.height = l.h + 'px'; img.style.transform = 'translate(' + l.x + 'px,' + l.y + 'px)'; }
+  var g = 1 - ara(p, .1, .3); giris.style.opacity = g; giris.style.transform = 'translate3d(0,' + (-(1 - g) * 40).toFixed(1) + 'px,0)'; giris.style.visibility = g > .01 ? 'visible' : 'hidden';
+  var ha = p > .7; if (ha !== haritaAcik) { haritaAcik = ha; yapis.classList.toggle('harita-acik', ha); nk.forEach(function (n) { n.tabIndex = ha ? 0 : -1; }); }
+  NOKTA.forEach(function (n, i) { var k = hazir ? n.d - .42 : 0, b = 1 - dolly * k, nx = (n.x + (bakis.x * .05 - .52 * dolly) * k) / b, ny = (n.y + (bakis.y * .0375 - .45 * dolly) * k) / b; nk[i].style.transform = 'translate3d(' + (l.x + nx * l.w).toFixed(1) + 'px,' + (l.y + ny * l.h).toFixed(1) + 'px,0)'; });
+}
+var yerX = .7, dolly = 0;
+boyut(); requestAnimationFrame(kare);
+})();
+</script>
+</body>
+</html>
